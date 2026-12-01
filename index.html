@@ -96,9 +96,6 @@ details.lesson summary{cursor:pointer;font-weight:600;color:var(--txt)}
 .rvbtn.on{background:#c084fc;border-color:#c084fc;color:#170a24}
 .vtrack.rv .vfill{background:#c084fc}.vtrack.off{opacity:.35}
 .check{display:flex;gap:7px;align-items:center;font-size:13.5px;margin:6px 0;cursor:pointer}.check input{accent-color:#c084fc;width:16px;height:16px}
-.mobileMsg{display:none;min-height:100vh;min-height:100svh;padding:32px 24px;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
-.mobileMsg .brand{color:var(--acc)}.mobileMsg p{margin:0;font-size:17px;font-weight:600;line-height:1.45;max-width:300px;text-wrap:balance}
-@media(max-width:820px){header,main{display:none}.mobileMsg{display:flex}}
 .vtrack.fq{cursor:ns-resize}.vtrack.fq .vfill{background:#feca57;bottom:auto}.vtrack.fq .vthumb{height:12px;cursor:ns-resize}
 .fticks{text-align:left}
 .vthumb{position:absolute;left:50%;width:32px;height:14px;transform:translate(-50%,50%);border-radius:5px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.5)}
@@ -123,10 +120,44 @@ button.b.sm{min-height:28px;padding:3px 10px;font-size:12.5px}
 .phrow output{font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;min-width:44px;text-align:right;color:var(--txt)}
 .gainRow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .phTag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700}
+/* ---------- điện thoại / màn hình hẹp ---------- */
+.sheetBar{display:none}.mpop{display:none}
+@media(max-width:900px){
+  body:not(.tab-phase){display:flex;flex-direction:column;height:100vh;height:100svh;overflow:hidden}
+  header{padding:7px 12px;flex:none;align-items:center}.brand{font-size:15.5px}.tab{padding:2px 10px;font-size:13px;min-height:30px}
+  body:not(.tab-phase) main{flex:1;min-height:0;width:100%;padding:8px 8px 62px}
+  .grid{display:block;height:100%;min-height:0}
+  .stage{height:100%;min-height:0}.stage .card-h{padding:6px 10px;font-size:13.5px}.stage .card-h .hint{display:none}
+  .topWrap{flex:0 0 40%;min-height:0}
+  .panel{position:fixed;left:0;right:0;bottom:0;z-index:20;height:54px;display:flex;flex-direction:column;background:#141720;border-top:1px solid #3a4150;border-radius:16px 16px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.55);transition:height .22s ease;overflow:hidden}
+  .panel.open{height:min(68%,calc(100% - 96px))}
+  .sheetBar{display:block;flex:none;padding:4px 8px 6px;touch-action:none}
+  .grip{display:block;width:44px;height:14px;margin:0 auto 2px;border:0;background:none;cursor:pointer;position:relative}.grip:after{content:"";position:absolute;left:4px;right:4px;top:5px;height:4px;border-radius:2px;background:#4a5263}
+  .sTabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.sTabs::-webkit-scrollbar{display:none}
+  .sTab{flex:1 0 auto;background:none;border:1px solid transparent;color:var(--mut);font:inherit;font-size:13px;font-weight:600;padding:4px 9px;border-radius:8px;min-height:30px;cursor:pointer;white-space:nowrap}
+  .sTab b{color:var(--acc);font-variant-numeric:tabular-nums}
+  .panel.open .sTab.on{background:var(--card2);border-color:var(--line);color:var(--txt)}
+  .panel [data-s]{display:none}
+  .panel.open[data-tab=add] [data-s=add],.panel.open[data-tab=edit] [data-s=edit],.panel.open[data-tab=preset] [data-s=preset],.panel.open[data-tab=tips] [data-s=tips]{display:block}
+  .panel.open[data-tab=score] .scoreCard{display:flex;max-height:none;flex:1;margin:0 10px 10px;box-shadow:none}
+  .panelRest{flex:1;min-height:0;overflow:auto;padding:0 10px 10px}
+  .panel.open[data-tab=score] .panelRest{display:none}
+  .panel .card{margin-bottom:10px}
+  .volpop{padding:5px 7px;gap:2px;font-size:11.5px}.pcols{gap:8px}.vtrack{width:32px}.vticks{font-size:9.5px}.vthumb{width:26px;height:12px}.plab{min-height:20px}
+  #volPop{display:none!important}
+  .mpop:not([hidden]){display:flex;position:absolute;left:6px;right:6px;top:6px;z-index:3;align-items:center;gap:7px;background:rgba(22,25,32,.94);border:1px solid #3a4150;border-radius:10px;padding:4px 6px 4px 9px;font-size:12.5px;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+  .mpop b{max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mpop input{flex:1;accent-color:var(--acc);min-width:60px}
+  #mpVal{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:48px;text-align:right}
+  .mpMore{background:var(--card2);border:1px solid var(--line);color:var(--acc);font:inherit;font-size:12.5px;font-weight:600;border-radius:8px;padding:4px 8px;min-height:30px;cursor:pointer;white-space:nowrap}
+  #phase{grid-template-columns:minmax(0,1fr);grid-template-rows:none;height:auto;min-height:0;gap:10px}
+  #phSum{grid-column:auto}
+  #phase .pwrap{flex:none;height:250px}#phHelix .pwrap{height:270px}
+  .sumBody{flex-direction:column}.sumBody .pwrap{height:300px}.sumCtl{flex:none;border-left:0;border-top:1px solid var(--line)}
+  #cvSum{touch-action:pan-y}
+}
 </style>
 </head>
 <body>
-<div class="mobileMsg"><div class="brand">Luân Trần Mixing Lab</div><p>Hãy chuyển sang máy tính để sử dụng Mixing Lab</p></div>
 <header>
   <div class="brand">Luân Trần Mixing Lab</div>
   <nav class="tabs" role="tablist" aria-label="Chế độ"><button class="tab" role="tab" aria-selected="true" data-t="mix">Không gian mix</button><button class="tab" role="tab" aria-selected="false" data-t="phase">Phase</button></nav>
@@ -146,24 +177,27 @@ button.b.sm{min-height:28px;padding:3px 10px;font-size:12.5px}
               <div class="vrow"><div class="vtrack fq" id="fTrack" role="group" aria-label="Dải tần của nhạc cụ"><div class="vfill" id="fFill"></div><div class="vthumb" id="fLo" tabindex="0" role="slider" aria-label="Tần số thấp nhất"></div><div class="vthumb" id="fHi" tabindex="0" role="slider" aria-label="Tần số cao nhất"></div></div><div class="vticks fticks"><span>20k</span><span>2k</span><span>200</span><span>20</span></div></div></div>
           </div>
         </div>
+        <div id="mPop" class="mpop" hidden><b id="mpName"></b><input type="range" id="mpVol" min="-30" max="0" step="0.5" aria-label="Âm lượng"><span id="mpVal"></span><button class="rvbtn" id="mpRv">Reverb</button><button class="mpMore" id="mpMore">Chỉnh ›</button></div>
       </div>
       <div class="card-h sub">Nhìn từ trên xuống: trái ↔ phải × trước ↔ sau <span class="hint">Kéo khối lên trước để tăng âm lượng, ra sau để giảm</span></div>
       <div class="topWrap"><canvas id="cvTop"></canvas><div id="lvPop" class="lvpop" hidden></div></div>
     </div>
-    <aside class="panel">
-      <div class="card scoreCard"><div class="scoreTop"><h3>Độ gọn của bản mix</h3><span class="score" id="cleanScore"></span></div><div class="bar"><i id="cleanBar"></i></div>
+    <aside class="panel" data-tab="add">
+      <div class="sheetBar"><button class="grip" id="sGrip" aria-label="Mở hoặc đóng bảng điều khiển"></button>
+        <div class="sTabs" role="tablist"><button class="sTab" data-t="add">Thêm</button><button class="sTab" data-t="edit">Chỉnh</button><button class="sTab" data-t="preset">Bài mẫu</button><button class="sTab" data-t="score">Độ gọn <b id="sScore">—</b></button><button class="sTab" data-t="tips">Hướng dẫn</button></div></div>
+      <div class="card scoreCard" data-s="score"><div class="scoreTop"><h3>Độ gọn của bản mix</h3><span class="score" id="cleanScore"></span></div><div class="bar"><i id="cleanBar"></i></div>
         <div class="scoreBody"><div id="issues"></div></div></div>
       <div class="panelRest">
-      <div class="card"><h3>Thêm nhạc cụ</h3><div id="lib"></div>
+      <div class="card" data-s="add"><h3>Thêm nhạc cụ</h3><div id="lib"></div>
         <div class="btns" style="margin-top:10px"><button class="b" id="pAdd">+ Tạo mới</button><button class="b warn" id="pClear">Xoá hết</button></div>
 </div>
-      <div class="card"><h3>Bài tập có sẵn</h3><div class="btns" id="pDrill"><button class="b" data-p="clean">Mix gọn</button><button class="b" data-p="messy">Mix rối</button><button class="b" data-p="lop">Mix lệch</button></div>
+      <div class="card" data-s="preset"><h3>Bài tập có sẵn</h3><div class="btns" id="pDrill"><button class="b" data-p="clean">Mix gọn</button><button class="b" data-p="messy">Mix rối</button><button class="b" data-p="lop">Mix lệch</button></div>
         <h3 style="margin-top:12px">Bài kinh điển (mô phỏng tương đối)</h3><div class="btns" id="pSongs"><button class="b" data-p="taxman66">Taxman 1966</button><button class="b" data-p="taxman22">Taxman 2022</button><button class="b" data-p="billie">Billie Jean</button><button class="b" data-p="badguy">bad guy</button></div>
         <div class="desc" id="presetNote"></div></div>
-      <div class="card"><h3>Nhạc cụ</h3><div class="chips" id="instChips"></div></div>
-      <div class="card"><h3>Toàn bản mix</h3><label class="check"><input type="checkbox" id="monoBass"> Mono Bass: đưa phần dưới 150 Hz về giữa</label></div>
-      <div class="card" id="editor"></div>
-      <details class="card lesson"><summary>Mẹo thao tác</summary>
+      <div class="card" data-s="edit"><h3>Nhạc cụ</h3><div class="chips" id="instChips"></div></div>
+      <div class="card" data-s="edit"><h3>Toàn bản mix</h3><label class="check"><input type="checkbox" id="monoBass"> Mono Bass: đưa phần dưới 150 Hz về giữa</label></div>
+      <div class="card" id="editor" data-s="edit"></div>
+      <details class="card lesson" data-s="tips"><summary>Mẹo thao tác</summary>
         <ul>
           <li><b>Kéo khối</b>: đổi pan và tần số. <b>Lăn chuột</b> hoặc phím ↑↓: âm lượng.</li>
           <li><b>Tay nắm trên/dưới</b> (khi chọn một nhạc cụ): kéo để thêm, bớt treble và bass. <b>Tay nắm hai bên</b>: kéo để đổi độ rộng stereo.</li>
@@ -172,7 +206,7 @@ button.b.sm{min-height:28px;padding:3px 10px;font-size:12.5px}
           <li><b>Focus</b> (◎): thu nhạc cụ về dải tần chính mà vẫn giữ âm lượng. <b>Mono Bass</b>: phần dưới 150 Hz của mọi nhạc cụ về giữa.</li>
         </ul>
       </details>
-      <details class="card lesson"><summary>Luật ưu tiên khi gợi ý</summary>
+      <details class="card lesson" data-s="tips"><summary>Luật ưu tiên khi gợi ý</summary>
         <p style="margin:8px 0 0">Khi hai nhạc cụ chồng nhau, nhạc cụ quan trọng hơn được giữ, nhạc cụ kia giảm âm lượng hoặc khoét EQ:</p>
         <p style="margin:4px 0"><b>Lead &gt; Rhythm chính &gt; Rhythm phụ &gt; Hỗ trợ &gt; Không khí</b>. Âm bất ngờ (Level 1) xếp ngang lead. Đổi vai trò trong ô “Vai trò” khi chỉnh nhạc cụ.</p>
         <p style="margin:4px 0">Ngoại lệ: trong vùng fundamental/thân của một nhạc cụ, nhạc cụ đó được giữ dù vai trò thấp hơn. Ví dụ vocal giữ 200 Hz – 5 kHz, nhưng ở 100–200 Hz thì vocal nhường cho bass và thân snare.</p>
@@ -187,7 +221,7 @@ button.b.sm{min-height:28px;padding:3px 10px;font-size:12.5px}
         </ul>
         <span class="hint">Số liệu tổng hợp từ <a href="https://bobbyowsinskiblog.com/magic-frequencies/" target="_blank" rel="noopener">The Mixing Engineer's Handbook (Owsinski)</a>, <a href="https://izotope.com/en/learn/eq-cheat-sheet" target="_blank" rel="noopener">iZotope EQ cheat sheet</a> và <a href="https://sageaudio.com/articles/top-10-vocal-eq-tips" target="_blank" rel="noopener">Sage Audio</a>. Đây là điểm xuất phát, mỗi bản thu thực tế sẽ khác.</span>
       </details>
-      <details class="card lesson" open><summary>Mô hình của David Gibson</summary>
+      <details class="card lesson" data-s="tips" open><summary>Mô hình của David Gibson</summary>
         <p style="margin:8px 0 0">Trong <i>The Art of Mixing</i>, David Gibson coi bản mix là một không gian 3 chiều nằm giữa hai loa. Mỗi âm thanh là một khối cầu đặt trong hộp đó:</p>
         <ul>
           <li><b>Trái ↔ phải</b> = pan.</li>
@@ -215,7 +249,7 @@ button.b.sm{min-height:28px;padding:3px 10px;font-size:12.5px}
       <div class="pnote">Sóng âm là dao động lặp đi lặp lại. Hình dung một điểm quay đều trên vòng tròn: mỗi vòng là <b>một chu kỳ = 360°</b>. Đem độ cao của điểm vẽ sang phải theo thời gian sẽ ra <b>sóng sine</b>. <b>Pha</b> là vị trí của điểm trong chu kỳ: 0° bắt đầu, 90° đỉnh dương, 180° về 0, 270° đáy âm, 360° hết một vòng. Kéo điểm trên vòng tròn hoặc trên sóng để xem từng góc.</div></div>
     <div class="card" id="phHelix"><div class="card-h">Sóng âm theo thời gian (3D) <span class="btns" id="phViews"><button class="b sm on" data-v="0">Nhìn chéo</button><button class="b sm" data-v="1">Nhìn ngang</button><button class="b sm" data-v="2">Nhìn dọc trục</button></span></div>
       <div class="pwrap"><canvas id="cvHelix" aria-label="Đường xoắn ốc của sóng theo thời gian"></canvas></div>
-      <div class="pnote">Ghép hai hình bên trái lại: điểm vừa quay vừa đi dọc trục thời gian nên vẽ ra một <b>đường xoắn ốc</b>. Nhìn ngang thấy <b>sóng sine</b>, nhìn dọc theo trục thời gian thấy lại <b>vòng tròn</b>. Kéo để xoay.</div></div>
+      <div class="pnote">Ghép vòng tròn và sóng sine lại: điểm vừa quay vừa đi dọc trục thời gian nên vẽ ra một <b>đường xoắn ốc</b>. Nhìn ngang thấy <b>sóng sine</b>, nhìn dọc theo trục thời gian thấy lại <b>vòng tròn</b>. Kéo để xoay.</div></div>
     <div class="card" id="phSum"><div class="card-h">Hai sóng giống nhau: cộng hưởng hay triệt tiêu? <span class="hint">Kéo thanh lệch pha</span></div>
       <div class="sumBody"><div class="pwrap"><canvas id="cvSum" aria-label="Sóng A, sóng B và tổng của hai sóng"></canvas></div>
         <div class="sumCtl">
@@ -398,8 +432,11 @@ function handles3D(){if(!G||msel.size>1)return null;const i=insts[sel];if(!i||i.
   return [{t:'hi',x:a.x,y:a.y,s},{t:'lo',x:b.x,y:b.y,s},{t:'w',x:s.x-s.rx-6,y:s.y,s},{t:'w',x:s.x+s.rx+6,y:s.y,s}];}
 
 /* ---------- ô âm lượng và reverb ---------- */
-let vDrag=false;
-function placePop(w){const pop=$('#volPop'),i=insts[sel];if(!i||i.hidden||!G){pop.hidden=true;return;}pop.hidden=false;
+let vDrag=false,OPEN_SHEET=null;
+function syncMPop(i){const m=$('#mPop');if(!i||i.hidden){m.hidden=true;return;}m.hidden=false;const on=i.revOn!==false,v=$('#mpVol');
+  $('#mpName').textContent=i.name+(msel.size>1?' +'+(msel.size-1):'');if(document.activeElement!==v)v.value=i.db;$('#mpVal').textContent=fmtDb(i.db);
+  const b=$('#mpRv');b.textContent=on?'Reverb ON':'Reverb OFF';b.classList.toggle('on',on);}
+function placePop(w){syncMPop(G?insts[sel]:null);const pop=$('#volPop'),i=insts[sel];if(!i||i.hidden||!G){pop.hidden=true;return;}pop.hidden=false;
   if(!vDrag){const th=Math.round(clamp($('#cvBox').getBoundingClientRect().height*.5,80,170))+'px';$$('.volpop .vtrack,.volpop .vticks').forEach(el=>el.style.height=th);
     const e=shape(i),pw=pop.offsetWidth||170,ph=pop.offsetHeight||240,hh=$('#cvBox').getBoundingClientRect().height;let left=e.x+e.rx+22;if(left+pw>w-6)left=e.x-e.rx-22-pw;
     pop.style.left=clamp(left,6,Math.max(6,w-pw-6))+'px';pop.style.top=clamp(e.y-ph/2,6,Math.max(6,hh-ph-6))+'px';}
@@ -441,6 +478,9 @@ function setRange(k,a,b){const i=insts[k];if(!i)return;a=clamp(a,0,1-MINR);b=cla
   tr.addEventListener('wheel',e=>{const i=insts[sel];if(!i)return;e.preventDefault();const d=e.deltaY<0?1/60:-1/60,a=yN(i.lo),b=yN(i.hi),na=clamp(a+d,0,1-(b-a));setRange(sel,na,na+(b-a));},{passive:false});
   [['fLo','lo'],['fHi','hi']].forEach(([id,w])=>$('#'+id).addEventListener('keydown',e=>{const d={ArrowUp:1,ArrowDown:-1,PageUp:6,PageDown:-6}[e.key],i=insts[sel];if(!d||!i)return;e.preventDefault();e.stopPropagation();
     const a=yN(i.lo),b=yN(i.hi),s=d/60;if(w==='lo')setRange(sel,Math.min(a+s,b-MINR),b);else setRange(sel,a,Math.max(b+s,a+MINR));}));}
+$('#mpVol').oninput=e=>setDb(+e.target.value);
+$('#mpRv').onclick=()=>$('#rvBtn').click();
+$('#mpMore').onclick=()=>OPEN_SHEET&&OPEN_SHEET('edit',true);
 $('#rvBtn').onclick=()=>{const i=insts[sel];if(!i)return;const on=i.revOn===false;selList().forEach(m=>m.revOn=on);changed();};
 
 /* ---------- chọn ---------- */
@@ -455,7 +495,8 @@ function moveStart(p,k,view){const o=[...(msel.size?msel:[insts[k]])].map(i=>({i
 
 /* ---------- tương tác: mô phỏng 3D ---------- */
 function hit(p){const arr=insts.map((i,k)=>({k,e:shape(i),h:i.hidden})).filter(o=>!o.h).sort((a,b)=>a.e.z-b.e.z);for(const o of arr){const e=o.e;if(((p.x-e.x)/e.rx)**2+((p.y-e.y)/e.ry)**2<=1)return o.k;}return -1;}
-const near=(p,list)=>list&&list.find(o=>Math.abs(p.x-o.x)<12&&Math.abs(p.y-o.y)<12);
+const TOL=window.matchMedia&&matchMedia('(pointer:coarse)').matches?20:12;
+const near=(p,list)=>list&&list.find(o=>Math.abs(p.x-o.x)<TOL&&Math.abs(p.y-o.y)<TOL);
 const freqAt=(y,s)=>F0*Math.exp(clamp(.5-(y-G.cy)/(2*G.hh*s),0,1)*LF);
 const cv=$('#cvBox');
 cv.addEventListener('pointerdown',e=>{if(!G)return;const p=ptr(cv,e),add=e.shiftKey||e.metaKey||e.ctrlKey;
@@ -491,7 +532,7 @@ function drawTop(){const cv=$('#cvTop');const [c,w,h]=fit(cv);c.clearRect(0,0,w,
   c.strokeStyle='rgba(255,255,255,.1)';c.setLineDash([4,5]);c.beginPath();c.moveTo(T.cx+.5,y0);c.lineTo(T.cx+.5,y1);c.stroke();
   for(let n=1;n<=6;n++){const ya=T.T+(1-(n-1)/6)*T.ph,yb=T.T+(1-n/6)*T.ph;if(n%2){c.fillStyle='rgba(255,255,255,.025)';c.fillRect(x0,yb,x1-x0,ya-yb);}
     if(n<6){c.strokeStyle='rgba(255,255,255,.1)';c.beginPath();c.moveTo(x0,Math.round(yb)+.5);c.lineTo(x1,Math.round(yb)+.5);c.stroke();}
-    {const fs=T.ph>150?12:11,yc=(ya+yb)/2;c.font=`600 ${fs}px ${FONT}`;const tw=c.measureText('Level '+n).width,bx=x0-14-tw,on=lvOpen===n;c.fillStyle=on?'#5ee6c5':'rgba(255,255,255,.06)';c.strokeStyle=on?'#5ee6c5':'#3a4150';c.lineWidth=1;c.setLineDash([]);c.beginPath();c.roundRect(bx-7,yc-fs*.5-4,tw+14,fs+8,7);c.fill();c.stroke();c.textAlign='left';c.fillStyle=on?'#04130f':'#c9cedb';c.fillText('Level '+n,bx,yc+fs*.36);}
+    {const fs=T.ph>150?12:11,yc=(ya+yb)/2;c.font=`600 ${fs}px ${FONT}`;const LT=wide?'Level '+n:'L'+n,tw=c.measureText(LT).width,bx=x0-14-tw,on=lvOpen===n;c.fillStyle=on?'#5ee6c5':'rgba(255,255,255,.06)';c.strokeStyle=on?'#5ee6c5':'#3a4150';c.lineWidth=1;c.setLineDash([]);c.beginPath();c.roundRect(bx-7,yc-fs*.5-4,tw+14,fs+8,7);c.fill();c.stroke();c.textAlign='left';c.fillStyle=on?'#04130f':'#c9cedb';c.fillText(LT,bx,yc+fs*.36);}
   }
   if(wide){c.font=`10.5px ${FONT}`;c.fillStyle='#596072';c.textAlign='left';[0,-10,-20,-30].forEach(d=>{const z=(1-(d-DBMIN)/-DBMIN)*.88,y=T.T+(1-z)*T.ph;c.fillText(d+' dB',x1+6,y+4);});}
   c.setLineDash([]);
@@ -614,9 +655,9 @@ function updateConflicts(){const v=insts.filter(i=>!i.hidden),out=[];let total=0
     const dd=Math.abs(zOf(A)-zOf(B)),duck=dF(A,B),s=fF*pO*(1-Math.min(1,dd)*.8)*(.35+.65*Math.min(lvl(A),lvl(B)))*duck;total+=s;
     if(s>.18)out.push({A,B,s,ov,pO,dd,ea,eb,duck});if(s>.4){hot.add(A);hot.add(B);}}
   const sc=$('#cleanScore'),bar=$('#cleanBar'),box=$('#issues');
-  if(!v.length){sc.textContent='—';bar.style.width='0';box.innerHTML='<div class="desc">Thêm nhạc cụ để bắt đầu đánh giá.</div>';return;}
+  if(!v.length){sc.textContent='—';$('#sScore').textContent='—';bar.style.width='0';box.innerHTML='<div class="desc">Thêm nhạc cụ để bắt đầu đánh giá.</div>';return;}
   out.sort((x,y)=>y.s-x.s);const score=Math.round(100*Math.exp(-total/8));
-  sc.textContent=score+' / 100';bar.style.width=score+'%';bar.style.background=`hsl(${score*1.2},70%,55%)`;
+  sc.textContent=score+' / 100';$('#sScore').textContent=score;bar.style.width=score+'%';bar.style.background=`hsl(${score*1.2},70%,55%)`;
   /* danh sách vấn đề: chỉ mô tả hệ quả có thể gặp */
   const issues=out.map(x=>{const low=Math.max(x.ea.lo,x.eb.lo)<200&&Math.min(x.ea.hi,x.eb.hi)<450;const lo=Math.max(x.ea.lo,x.eb.lo),hi=Math.min(x.ea.hi,x.eb.hi);
     const where=x.pO>.8?'cùng vị trí':'gần nhau';const depth=x.dd<.2?', cùng độ xa':'';
@@ -704,11 +745,11 @@ $$('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
 const dot=(c,x,y,r,col)=>{c.fillStyle=col||'#fff';c.beginPath();c.arc(x,y,r,0,TAU);c.fill();};
 
 function drawCircle(){const cv=$('#cvCircle'),[c,w,h]=fit(cv);c.clearRect(0,0,w,h);if(w<40||h<40)return;
-  const R=Math.max(28,Math.min(h*.34,w*.16)),cx=R+44,cy=h/2+4,gx0=cx+R+76,gx1=w-24,GW=Math.max(40,gx1-gx0),th=PH.th,deg=th*180/Math.PI,sn=Math.sin(th);
+  const nar=w<520,R=Math.max(28,Math.min(h*(nar?.3:.34),w*(nar?.15:.16))),cx=R+44,cy=h/2+4,gx0=cx+R+(nar?34:76),gx1=w-24,GW=Math.max(40,gx1-gx0),th=PH.th,deg=th*180/Math.PI,sn=Math.sin(th);
   PH.geo={cx,cy,R,gx0,GW};
   c.lineWidth=1;c.strokeStyle='rgba(255,255,255,.16)';seg(c,{x:cx-R-10,y:cy},{x:cx+R+10,y:cy});seg(c,{x:cx,y:cy-R-10},{x:cx,y:cy+R+10});
   c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=2;c.beginPath();c.arc(cx,cy,R,0,TAU);c.stroke();
-  c.font=`12px ${FONT}`;c.fillStyle='#8f97a8';c.textAlign='center';c.fillText('90°',cx,cy-R-14);c.fillText('270°',cx,cy+R+24);c.textAlign='right';c.fillText('180°',cx-R-12,cy-6);c.textAlign='left';c.fillText('0° / 360°',cx+R+8,cy+18);
+  c.font=`12px ${FONT}`;c.fillStyle='#8f97a8';c.textAlign='center';c.fillText('90°',cx,cy-R-14);c.fillText('270°',cx,cy+R+24);c.textAlign='right';c.fillText('180°',cx-R-12,cy-6);c.textAlign='left';c.fillText(nar?'0°':'0° / 360°',cx+R+(nar?4:8),cy+18);
   c.strokeStyle='rgba(94,230,197,.7)';c.lineWidth=2;c.beginPath();c.arc(cx,cy,R*.24,0,-th,true);c.stroke();
   const px=cx+R*Math.cos(th),py=cy-R*sn;
   c.strokeStyle='#fff';c.lineWidth=1.6;seg(c,{x:cx,y:cy},{x:px,y:py});
@@ -812,6 +853,15 @@ function drawPhase(now){const dt=Math.min(.1,(now-PH.last)/1000);PH.last=now;
   if(!PH.rot){PH.yaw+=(PH.ty-PH.yaw)*.12;PH.pitch+=(PH.tp-PH.pitch)*.12;}
   drawCircle();drawHelix();drawSum();}
 if(location.hash==='#phase')setTab('phase');
+/* ---------- ngăn kéo bảng điều khiển (điện thoại) ---------- */
+{const P=$('.panel');
+  const setS=(t,open)=>{if(t)P.dataset.tab=t;P.classList.toggle('open',open);$$('.sTab').forEach(b=>b.classList.toggle('on',b.dataset.t===P.dataset.tab));};
+  $$('.sTab').forEach(b=>b.onclick=()=>{const same=P.dataset.tab===b.dataset.t;setS(b.dataset.t,!(same&&P.classList.contains('open')));});
+  $('#sGrip').onclick=()=>setS(null,!P.classList.contains('open'));
+  let y0=null;const bar=$('.sheetBar');
+  bar.addEventListener('pointerdown',e=>{y0=e.clientY;});
+  bar.addEventListener('pointerup',e=>{if(y0==null)return;const dy=e.clientY-y0;y0=null;if(dy<-25)setS(null,true);else if(dy>25)setS(null,false);});
+  OPEN_SHEET=setS;setS('add',false);}
 function loop(){if(!$('main').offsetParent&&getComputedStyle($('main')).display==='none'){requestAnimationFrame(loop);return;}try{if(TAB==='phase')drawPhase(performance.now());else{PH.last=performance.now();drawSpace();drawTop();}}catch(err){console.error(err);}requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 }
