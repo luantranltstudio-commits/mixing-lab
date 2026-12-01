@@ -164,6 +164,13 @@ button.b.sm{min-height:28px;padding:3px 10px;font-size:12.5px}
 .volpop .vtrack{width:30px;border-radius:8px}.volpop .vthumb{width:24px;height:10px;border-radius:4px}.volpop .vtrack.fq .vthumb{height:9px}
 .volpop .vticks{font-size:9.5px}.volpop .plab{min-height:20px;font-size:10.5px}.volpop .pval{font-size:12.5px}
 .volpop .rvbtn{padding:2px 8px;font-size:10.5px;min-height:20px}
+.scoreMeta{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin:2px 0 8px;font-size:12.5px}
+.tier{font-weight:700;font-size:12px;padding:2px 9px;border-radius:999px;color:#0e1014}
+.sg{color:var(--mut);display:flex;align-items:center;gap:5px}.sg select{background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:2px 4px;font:inherit;font-size:12.5px}
+#scoreInfo{margin-left:auto;font-size:12px}
+.scoreLegend{font-size:12.5px;color:#c9cedb;background:var(--card2);border-radius:8px;padding:8px 10px;margin-bottom:8px}.scoreLegend p{margin:0 0 6px}.scoreLegend b{color:var(--txt)}
+.tierRow{margin:3px 0;padding-left:16px;text-indent:-16px}.tierRow i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.refSong{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--card2);font-size:13px;color:#c9cedb}.refSong a{color:var(--acc);text-decoration:none}.refSong a:hover{text-decoration:underline}.refSong .hint{display:block;margin-top:3px;font-size:12px}
 </style>
 </head>
 <body>
@@ -195,7 +202,8 @@ button.b.sm{min-height:28px;padding:3px 10px;font-size:12.5px}
       <div class="sheetBar"><button class="grip" id="sGrip" aria-label="Mở hoặc đóng bảng điều khiển"></button>
         <div class="sTabs" role="tablist"><button class="sTab" data-t="add">Thêm</button><button class="sTab" data-t="edit">Chỉnh</button><button class="sTab" data-t="preset">Bài mẫu</button><button class="sTab" data-t="score">Độ gọn <b id="sScore">—</b></button><button class="sTab" data-t="tips">Hướng dẫn</button></div></div>
       <div class="card scoreCard" data-s="score"><div class="scoreTop"><h3>Độ gọn của bản mix</h3><span class="score" id="cleanScore"></span></div><div class="bar"><i id="cleanBar"></i></div>
-        <div class="scoreBody"><div id="issues"></div></div></div>
+        <div class="scoreMeta"><span class="tier" id="tier"></span><label class="sg">So với <select id="scoreGenre" aria-label="So với dòng nhạc"><option value="">mức chung</option><option value="ballad">Ballad</option><option value="pop">Pop</option><option value="poprock">Pop rock</option><option value="rnb">R&amp;B</option><option value="hiphop">Hip hop</option><option value="trap">Rap / Trap</option><option value="jazz">Jazz</option><option value="edm">EDM</option></select></label><button class="lnk" id="scoreInfo" aria-expanded="false">Thang điểm ⓘ</button></div></div>
+        <div class="scoreBody"><div class="scoreLegend" id="scoreLegend" hidden><p>Điểm đo mức các nhạc cụ <b>đè lên nhau</b>: cùng dải tần, cùng vị trí trái phải, cùng độ xa. Càng ít đè, điểm càng cao.</p><div class="tierRow"><i style="background:#5ee6c5"></i><b>75–100 · Rất gọn</b>: mỗi nhạc cụ có chỗ riêng.</div><div class="tierRow"><i style="background:#a3e635"></i><b>50–74 · Ổn</b>: có chồng lấn ở mức thường gặp trong một bản mix hoàn chỉnh.</div><div class="tierRow"><i style="background:#feca57"></i><b>30–49 · Hơi dày</b>: nên mở danh sách vấn đề, xử lý các cặp che nhau nặng nhất.</div><div class="tierRow"><i style="background:#ff6b6b"></i><b>0–29 · Rối</b>: nhiều nhạc cụ đè lên nhau, khó nghe rõ từng phần.</div><p><b>Mốc “ổn” theo dòng nhạc</b> (dựa trên bố cục mẫu trong app): Jazz 70 · Pop rock 60 · Rap / Trap 55 · Pop 50 · Ballad 45 · R&amp;B 45 · Hip hop 45 · EDM 45. Nhạc thưa như jazz cần điểm cao hơn; nhạc dày như EDM, hip hop, R&amp;B có nhiều lớp chồng nhau là bình thường.</p><p class="note" style="margin-top:4px">Điểm chỉ là gợi ý từ mô phỏng, không thay cho đôi tai. Hãy nghe thực tế trước khi quyết định.</p><div id="issues"></div></div></div>
       <div class="panelRest">
       <div class="card" data-s="add"><h3>Thêm nhạc cụ</h3><div id="lib"></div>
         <div class="btns" style="margin-top:10px"><button class="b" id="pAdd">+ Tạo mới</button><button class="b warn" id="pClear">Xoá hết</button></div>
@@ -203,8 +211,7 @@ button.b.sm{min-height:28px;padding:3px 10px;font-size:12.5px}
       <div class="card" data-s="edit"><h3>Nhạc cụ</h3><div class="chips" id="instChips"></div></div>
       <div class="card" data-s="edit"><h3>Toàn bản mix</h3><label class="check"><input type="checkbox" id="monoBass"> Mono Bass: đưa phần dưới 150 Hz về giữa</label></div>
       <div class="card" id="editor" data-s="edit"></div>
-      <div class="card" data-s="preset"><h3>Bài tập có sẵn</h3><div class="btns" id="pDrill"><button class="b" data-p="clean">Mix gọn</button><button class="b" data-p="messy">Mix rối</button><button class="b" data-p="lop">Mix lệch</button></div>
-        <h3 style="margin-top:12px">Bài kinh điển (mô phỏng tương đối)</h3><div class="btns" id="pSongs"><button class="b" data-p="taxman66">Taxman 1966</button><button class="b" data-p="taxman22">Taxman 2022</button><button class="b" data-p="billie">Billie Jean</button><button class="b" data-p="badguy">bad guy</button></div>
+      <div class="card" data-s="preset"><h3>Bố cục mẫu theo dòng nhạc</h3><div class="btns" id="pDrill"><button class="b" data-p="ballad" title="Bài tham khảo: Someone Like You – Adele">Ballad</button><button class="b" data-p="pop" title="Bài tham khảo: Blinding Lights – The Weeknd">Pop</button><button class="b" data-p="poprock" title="Bài tham khảo: Livin' on a Prayer – Bon Jovi">Pop rock</button><button class="b" data-p="rnb" title="Bài tham khảo: Crazy in Love – Beyoncé">R&amp;B</button><button class="b" data-p="hiphop" title="Bài tham khảo: Still D.R.E. – Dr. Dre ft. Snoop Dogg">Hip hop</button><button class="b" data-p="trap" title="Bài tham khảo: Bodak Yellow – Cardi B">Rap / Trap</button><button class="b" data-p="jazz" title="Bài tham khảo: Take Five – The Dave Brubeck Quartet">Jazz</button><button class="b" data-p="edm" title="Bài tham khảo: Levels – Avicii">EDM</button></div>
         <div class="desc" id="presetNote"></div></div>
       <details class="card lesson" data-s="tips"><summary>Mẹo thao tác</summary>
         <ul>
@@ -310,6 +317,22 @@ const PRESETS={
         N('Synth hợp âm','#a55eea',0,300,5000,-14,.5,.8),N('Guitar','#26de81',-.4,600,5000,-14,.15,.06),N('Vocal chính','#fd79a8',0,150,8000,-2,.55,.08),N('Bè vocal','#ff9ff3',-.6,200,6000,-12,.4,.1)],
  badguy:[N('808 / Sub','#ff5d5d',0,30,120,-2,0,.1),N('Synth bass','#ff9f43',0,60,600,-4,0,.15),N('Kick','#eb3b5a',0,40,150,-5,.02,.06),N('Finger snap','#feca57',0,1500,10000,-4,.1,.2),
         N('Vocal chính','#fd79a8',0,180,8000,-3,0,.05),N('Bè hòa âm','#ff9ff3',0,200,6000,-11,.1,.7),N('Synth riff','#45aaf2',.2,300,4000,-12,.15,.4)],
+ ballad:[N('Piano','#45aaf2',-.25,150,4000,-8,.35,.35),N('Vocal','#fd79a8',0,200,6000,-2,.4,.08),N('Strings','#8854d0',0,400,7000,-16,.6,.9),N('Bass','#ff9f43',0,45,250,-8,.05,.1),
+   N('Kick','#ff5d5d',0,45,100,-12,.1,.08),N('Snare','#feca57',0,180,3500,-12,.45,.12),N('Guitar mộc','#7bed9f',.55,300,6000,-12,.3,.12),N('Bè vocal','#ff9ff3',0,300,5000,-14,.45,.7)],
+ pop:[N('Kick','#ff5d5d',0,45,100,-3,.05,.08),N('Snare','#feca57',0,180,3500,-6,.25,.12),N('Hi-hat','#b8c2d1',.3,7000,16000,-12,.15,.06),N('Bass','#ff9f43',0,45,250,-4,.03,.1),
+   N('Guitar đệm','#26de81',-.5,250,4000,-11,.2,.12),N('Synth / keys','#45aaf2',.5,300,3500,-11,.25,.2),N('Vocal','#fd79a8',0,200,6000,-1,.25,.08),N('Bè vocal','#ff9ff3',0,300,5000,-12,.3,.85),N('Synth pad','#a55eea',0,500,7000,-18,.6,.9)],
+ poprock:[N('Kick','#ff5d5d',0,45,100,-3,.05,.08),N('Snare','#feca57',0,180,3500,-4,.3,.12),N('Overhead','#d1d8e0',0,3000,16000,-12,.2,.85),N('Bass','#ff9f43',0,45,250,-5,.03,.1),
+   N('Guitar L','#26de81',-.95,200,4500,-8,.15,.06),N('Guitar R','#20bf6b',.95,200,4500,-8,.15,.06),N('Vocal','#fd79a8',0,200,6000,-2,.25,.08),N('Bè vocal','#ff9ff3',0,300,5000,-12,.3,.6),N('Keys','#45aaf2',.35,300,3500,-15,.3,.15)],
+ rnb:[N('Kick','#ff5d5d',0,45,100,-4,.05,.08),N('Snare / clap','#feca57',0,200,3500,-7,.35,.12),N('Hi-hat','#b8c2d1',.25,7000,16000,-13,.15,.06),N('Bass','#ff9f43',0,45,250,-4,.02,.1),
+   N('Rhodes','#4b7bec',-.4,200,3000,-11,.35,.3),N('Guitar sạch','#26de81',.5,400,5000,-14,.3,.08),N('Vocal','#fd79a8',0,200,6000,-1,.35,.08),N('Bè vocal','#ff9ff3',0,300,5000,-10,.45,1),N('Synth pad','#a55eea',0,500,7000,-18,.6,.9)],
+ hiphop:[N('Kick','#ff5d5d',0,45,100,-2,.02,.08),N('Snare','#feca57',0,180,3500,-4,.15,.1),N('Hi-hat','#b8c2d1',.2,7000,16000,-12,.05,.06),N('Bass','#ff9f43',0,45,250,-4,.02,.1),
+   N('Sample / loop','#2bcbba',0,300,5000,-11,.2,.7),N('Vocal rap','#fd79a8',0,200,6000,-1,.08,.06),N('Vocal double','#ff9ff3',0,300,5000,-13,.1,.6),N('Ad-libs','#f78fb3',.5,500,6000,-13,.3,.06),N('Scratch','#0fb9b1',-.6,1000,8000,-15,.1,.06)],
+ trap:[N('808','#e15f41',0,30,110,-2,0,.08),N('Kick','#ff5d5d',0,45,100,-5,.02,.06),N('Clap / snare','#feca57',0,800,5000,-5,.15,.1),N('Hi-hat','#b8c2d1',0,7000,16000,-7,.05,.06),
+   N('Synth / melody','#c56cf0',0,400,6000,-13,.35,.5),N('Vocal rap','#fd79a8',0,200,6000,-1,.05,.06),N('Vocal double','#ff9ff3',0,300,5000,-13,.1,.6),N('Ad-libs','#f78fb3',-.55,500,6000,-14,.35,.06)],
+ jazz:[N('Piano','#45aaf2',-.5,150,4000,-7,.3,.3),N('Contrabass','#ff9f43',0,40,400,-6,.15,.08),N('Trống (kit)','#ff5d5d',.45,50,12000,-10,.25,.35),N('Ride cymbal','#dfe6e9',.65,4000,14000,-14,.3,.06),
+   N('Sax','#fed330',.1,150,5000,-3,.35,.08),N('Phòng (room)','#778ca3',0,300,12000,-22,.9,1)],
+ edm:[N('Kick','#ff5d5d',0,45,100,-1,.02,.06),N('Sub bass','#e15f41',0,30,90,-4,0,.08),N('Bass synth','#ff9f43',0,90,600,-7,.05,.25),N('Clap','#feca57',0,800,5000,-6,.3,.12),
+   N('Hi-hat','#b8c2d1',.3,7000,16000,-13,.1,.06),N('Synth lead','#c56cf0',0,400,7000,-4,.3,.45),N('Supersaw','#a55eea',0,500,10000,-14,.5,1),N('Vocal chop','#fd79a8',0,500,6000,-8,.35,.15),N('FX riser','#eb3b5a',0,1000,14000,-12,.5,.8)],
  lop:[N('Kick','#ff5d5d',0,40,110,-3,.05,.08),N('Bass','#ff9f43',0,60,350,-4,.05,.12),N('Snare','#feca57',.04,180,5000,-7,.35,.15),N('Hi-hat','#b8c2d1',-.55,6000,16000,-14,.25,.06),
         N('Guitar','#26de81',-.7,200,4500,-11,.3,.15),N('Keys','#45aaf2',-.45,250,3500,-12,.35,.18),N('Vocal','#fd79a8',0,150,7000,-2,.25,.08),N('Pad','#a55eea',-.4,400,9000,-20,.7,.5)]};
 const PAL=['#2bcbba','#eb3b5a','#fed330','#4b7bec','#ff9ff3','#20bf6b','#fa8231','#a5b1c2'];
@@ -656,6 +679,11 @@ function pairTips(x,lo,hi,low){const A=x.A,B=x.B,cA=coreOf(A),cB=coreOf(B),pA=pr
   if(low&&coreOf(dw).some(c=>c[0]<200))next.push(`Cho ${dk.name} nhường chỗ cho ${dw.name} khi ${dw.name} vang lên (sidechain)`);if(low&&!MONO&&Math.abs(x.ea.pan-x.eb.pan)>.2)next.push('Bật Mono Bass');
   if(x.pO>.6&&!low)next.push(`Pan ${less.name} lệch sang một bên, giữ ${more.name} ở vị trí cũ`);if(x.dd<.2)next.push(`Thêm reverb cho ${less.name} để đẩy nó ra xa hơn`);
   return {vol,eq,next};}
+const GT={ballad:[45,'Ballad'],pop:[50,'Pop'],poprock:[60,'Pop rock'],rnb:[45,'R&B'],hiphop:[45,'Hip hop'],trap:[55,'Rap / Trap'],jazz:[70,'Jazz'],edm:[45,'EDM']};
+function showTier(sc){const el=$('#tier');if(sc==null){el.textContent='';el.style.display='none';return;}el.style.display='';const g=GT[$('#scoreGenre').value];let t,col;
+  if(g){const m=g[0];if(sc>=m+15){t='Rất gọn so với '+g[1];col='#5ee6c5';}else if(sc>=m){t='Ổn với '+g[1];col='#a3e635';}else if(sc>=m-15){t='Hơi dày so với '+g[1];col='#feca57';}else{t='Có vấn đề so với '+g[1];col='#ff6b6b';}}
+  else if(sc>=75){t='Rất gọn';col='#5ee6c5';}else if(sc>=50){t='Ổn';col='#a3e635';}else if(sc>=30){t='Hơi dày';col='#feca57';}else{t='Rối';col='#ff6b6b';}
+  el.textContent=t;el.style.background=col;}
 let MORE_OPEN=false,ISS_OPEN=false;const FLIP=new Set();
 function updateConflicts(){const v=insts.filter(i=>!i.hidden),out=[];let total=0;hot=new Set();
   const dF=(A,B)=>{let f=1;if(A.duckTo===B.id)f*=1-.75*(A.duckAmt||0);if(B.duckTo===A.id)f*=1-.75*(B.duckAmt||0);return f;};
@@ -665,9 +693,9 @@ function updateConflicts(){const v=insts.filter(i=>!i.hidden),out=[];let total=0
     const dd=Math.abs(zOf(A)-zOf(B)),duck=dF(A,B),s=fF*pO*(1-Math.min(1,dd)*.8)*(.35+.65*Math.min(lvl(A),lvl(B)))*duck;total+=s;
     if(s>.18)out.push({A,B,s,ov,pO,dd,ea,eb,duck});if(s>.4){hot.add(A);hot.add(B);}}
   const sc=$('#cleanScore'),bar=$('#cleanBar'),box=$('#issues');
-  if(!v.length){sc.textContent='—';$('#sScore').textContent='—';bar.style.width='0';box.innerHTML='<div class="desc">Thêm nhạc cụ để bắt đầu đánh giá.</div>';return;}
+  if(!v.length){showTier(null);sc.textContent='—';$('#sScore').textContent='—';bar.style.width='0';box.innerHTML='<div class="desc">Thêm nhạc cụ để bắt đầu đánh giá.</div>';return;}
   out.sort((x,y)=>y.s-x.s);const score=Math.round(100*Math.exp(-total/8));
-  sc.textContent=score+' / 100';$('#sScore').textContent=score;bar.style.width=score+'%';bar.style.background=`hsl(${score*1.2},70%,55%)`;
+  sc.textContent=score+' / 100';showTier(score);$('#sScore').textContent=score;bar.style.width=score+'%';bar.style.background=`hsl(${score*1.2},70%,55%)`;
   /* danh sách vấn đề: chỉ mô tả hệ quả có thể gặp */
   const issues=out.map(x=>{const low=Math.max(x.ea.lo,x.eb.lo)<200&&Math.min(x.ea.hi,x.eb.hi)<450;const lo=Math.max(x.ea.lo,x.eb.lo),hi=Math.min(x.ea.hi,x.eb.hi);
     const where=x.pO>.8?'cùng vị trí':'gần nhau';const depth=x.dd<.2?', cùng độ xa':'';
@@ -698,6 +726,14 @@ function updateConflicts(){const v=insts.filter(i=>!i.hidden),out=[];let total=0
 
 /* ---------- ví dụ, thư viện ---------- */
 const NOTES={
+ ballad:'Ballad piano: piano và vocal là trung tâm, vocal ở giữa có reverb dài. Strings trải rộng hai bên, lùi ra sau; trống nhẹ, lùi xa. Guitar mộc lệch một bên để chừa chỗ cho piano. <a href="https://www.izotope.com/en/learn/10-tips-for-better-mixes-through-panning" target="_blank" rel="noopener">Nguồn</a>',
+ pop:'Pop: kick, snare, bass, vocal giữ ở giữa. Guitar và synth/keys pan đối xứng hai bên (complementary panning), bè vocal trải rộng hai biên, pad lùi xa. <a href="https://recording.org/comment/panning-pop-and-rnb-background-vocals" target="_blank" rel="noopener">Nguồn</a>',
+ poprock:'Pop rock: hai guitar đệm thu double, pan hết trái và hết phải (kiểu LCR) tạo bức tường guitar; trống, bass, vocal ở giữa; overhead trải rộng. <a href="https://www.soundonsound.com/techniques/lcr-panning-pros-and-cons" target="_blank" rel="noopener">Nguồn</a>',
+ rnb:'R&amp;B: vocal chính to, ở giữa. Bè vocal nhiều lớp pan rộng hai biên; Rhodes/keys và guitar sạch đặt lệch hai bên; bass và kick ở giữa, pad rộng phía sau. <a href="https://gearspace.com/threads/panning-tips.303725/" target="_blank" rel="noopener">Nguồn</a>',
+ hiphop:'Hip hop: vocal rap là trọng tâm, khô và ở giữa; kick, snare, bass ở giữa. Vocal double trải hai bên, ad-libs và scratch pan lệch để không đè lên lời chính. <a href="https://www.prosoundweb.com/deconstructing-a-hip-hop-music-mix-to-hear-how-the-mix-comes-together/" target="_blank" rel="noopener">Nguồn</a>',
+ trap:'Rap / trap: rất ít nhạc cụ. Vocal, 808 và hi-hat là ba thứ quan trọng nhất, cả ba ở giữa; hi-hat để giữa hoặc lệch rất nhẹ. Ad-libs lệch sang một bên. <a href="https://www.soundonsound.com/techniques/inside-track-cardi-b-bodak-yellow" target="_blank" rel="noopener">Nguồn</a>',
+ jazz:'Jazz (piano trio + sax): xếp theo sân khấu, nhìn từ phía khán giả. Piano bên trái, contrabass ở giữa, trống bên phải; sax đứng giữa phía trước. Mic close để nhỏ, phòng thu tạo không khí tự nhiên. <a href="https://www.izotope.com/en/learn/drum-panning" target="_blank" rel="noopener">Nguồn</a>',
+ edm:'EDM: kick và sub tuyệt đối ở giữa, bass nhường chỗ cho kick (sidechain). Synth lead ở giữa hơi rộng, supersaw/pad trải rộng hết hai biên; FX riser bật ra lúc chuyển đoạn. <a href="https://www.avid.com/resource-center/panning-audio-guide" target="_blank" rel="noopener">Nguồn</a>',
  clean:'Bản mix mẫu: mỗi nhạc cụ có chỗ riêng. Kick, bass, vocal ở giữa, guitar và keys tách hai bên, pad lùi ra sau. Bass được cài nhường chỗ cho kick (đường chấm).',
  messy:'Mọi thứ cùng to, cùng ở giữa, cùng dải tần. Hãy thử tách từng nhạc cụ ra cho tới khi điểm độ gọn tăng lên.',
  lop:'Dồn nhạc cụ về một bên: bên trái nặng, bên phải trống. Gibson gọi đây là kiểu mix lệch (lopsided).',
@@ -706,13 +742,21 @@ const NOTES={
  billie:'Michael Jackson, mix bởi Bruce Swedien. Kick và bass là trụ cột, từng phần trống được tách rõ, synth hợp âm CS-80 trải rộng phía sau, vocal có reverb (EMT 250) khá rõ. <a href="https://www.masteringthemix.com/blogs/learn/decoding-the-mix-thriller-michael-jackson" target="_blank" rel="noopener">Nguồn</a>',
  badguy:'Billie Eilish, sản xuất bởi Finneas, mix bởi Rob Kinelski. Rất ít nhạc cụ, nhiều khoảng trống. Finger snap là ví dụ rõ của Level 1: âm bật hẳn ra phía trước. Vocal khô (tắt reverb), đặt sát tai; 808 và synth bass chiếm trọn phần dưới. <a href="https://www.soundonsound.com/techniques/inside-track-billie-eilish-bad-guy" target="_blank" rel="noopener">Nguồn</a>'};
 const LEVELS={
+ ballad:{Piano:3,Vocal:2,Strings:5,Bass:3,Kick:4,Snare:4,'Guitar mộc':4,'Bè vocal':5},
+ pop:{Kick:3,Snare:3,'Hi-hat':4,Bass:3,'Guitar đệm':3,'Synth / keys':4,Vocal:2,'Bè vocal':4,'Synth pad':5},
+ poprock:{Kick:3,Snare:3,Overhead:4,Bass:3,'Guitar L':3,'Guitar R':3,Vocal:2,'Bè vocal':4,Keys:5},
+ rnb:{Kick:3,'Snare / clap':3,'Hi-hat':4,Bass:3,Rhodes:3,'Guitar sạch':4,Vocal:2,'Bè vocal':4,'Synth pad':5},
+ hiphop:{Kick:3,Snare:3,'Hi-hat':4,Bass:3,'Sample / loop':3,'Vocal rap':2,'Vocal double':4,'Ad-libs':4,Scratch:4},
+ trap:{'808':3,Kick:3,'Clap / snare':3,'Hi-hat':3,'Synth / melody':4,'Vocal rap':2,'Vocal double':4,'Ad-libs':4},
+ jazz:{Piano:3,Contrabass:3,'Trống (kit)':3,'Ride cymbal':4,Sax:2,'Phòng (room)':6},
+ edm:{Kick:3,'Sub bass':3,'Bass synth':3,Clap:3,'Hi-hat':4,'Synth lead':2,Supersaw:5,'Vocal chop':4,'FX riser':1},
  clean:{Kick:3,Bass:3,Snare:3,'Hi-hat':4,Guitar:3,Keys:4,Vocal:2,Pad:5},
  lop:{Kick:3,Bass:3,Snare:3,'Hi-hat':4,Guitar:3,Keys:4,Vocal:2,Pad:5},
  taxman66:{'Trống':3,Bass:3,'Guitar đệm':3,'Vocal chính':2,'Bè (backing)':4,'Guitar solo':2,Cowbell:5},
  taxman22:{'Trống':3,Bass:3,'Guitar đệm':3,'Vocal chính':2,'Bè (backing)':4,'Guitar solo':2,Cowbell:5},
  billie:{Kick:3,Snare:3,'Hi-hat':4,Bass:3,'Synth hợp âm':5,Guitar:4,'Vocal chính':2,'Bè vocal':4},
  badguy:{'808 / Sub':3,'Synth bass':3,Kick:3,'Finger snap':1,'Vocal chính':2,'Bè hòa âm':4,'Synth riff':4}};
-const DUCKS={clean:{Bass:['Kick',.5]},lop:{Bass:['Kick',.5]}};
+const DUCKS={pop:{Bass:['Kick',.4]},poprock:{Bass:['Kick',.4]},edm:{'Bass synth':['Kick',.7],'Sub bass':['Kick',.7]},trap:{'808':['Kick',.4]},clean:{Bass:['Kick',.5]},lop:{Bass:['Kick',.5]}};
 const dbFor=(i,n)=>Math.round((DBMIN+clamp(1-((n-.5)/6-RV(i)*.12)/.88,0,1)*-DBMIN)*2)/2;
 const LIBG=[
  ['Trống & bộ gõ',[N('Kick','#ff5d5d',0,40,120,0,.05,.08,3),N('Snare','#feca57',.04,180,5000,0,.3,.12,3),N('Hi-hat','#b8c2d1',.4,6000,16000,0,.2,.06,4),N('Toms','#fa8231',0,80,5000,0,.3,.5,4),N('Overhead','#d1d8e0',0,3000,16000,0,.3,.8,4),N('Bộ gõ (shaker, conga)','#e1b12c',-.35,400,10000,0,.3,.1,4)]],
@@ -732,15 +776,18 @@ const uniq=n=>{if(!insts.some(i=>i.name===n))return n;let k=2;while(insts.some(i
 function addInst(o){POP=false;const i=mk({...o,name:uniq(o.name),revOn:false});i.db=dbFor(i,o.lv||3);if(o.lv)i.role=o.lv;delete i.lv;insts.push(i);sel=insts.length-1;msel=new Set([i]);markPreset(null);refreshUI();}
 $$('#lib .chip').forEach(ch=>ch.onclick=()=>addInst(LIB[+ch.dataset.k]));
 function markPreset(k){$$('#pDrill [data-p],#pSongs [data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===k));if(!k)$('#presetNote').innerHTML='';}
-const load=k=>{POP=false;insts=PRESETS[k].map(o=>mk(o));GID=0;if(k==='badguy')insts.find(i=>i.name==='Vocal chính').revOn=false;
+const REF={ballad:['Someone Like You','Adele','https://www.youtube.com/results?search_query=Adele+Someone+Like+You'],pop:['Blinding Lights','The Weeknd','https://www.youtube.com/results?search_query=The+Weeknd+Blinding+Lights'],poprock:["Livin' on a Prayer",'Bon Jovi','https://www.youtube.com/results?search_query=Bon+Jovi+Livin%27+on+a+Prayer'],rnb:['Crazy in Love','Beyoncé','https://www.youtube.com/results?search_query=Beyonc%C3%A9+Crazy+in+Love'],hiphop:['Still D.R.E.','Dr. Dre ft. Snoop Dogg','https://www.youtube.com/results?search_query=Dr.+Dre+ft.+Snoop+Dogg+Still+D.R.E.'],trap:['Bodak Yellow','Cardi B','https://www.youtube.com/results?search_query=Cardi+B+Bodak+Yellow'],jazz:['Take Five','The Dave Brubeck Quartet','https://www.youtube.com/results?search_query=The+Dave+Brubeck+Quartet+Take+Five'],edm:['Levels','Avicii','https://www.youtube.com/results?search_query=Avicii+Levels']};
+const load=k=>{POP=false;if(GT[k])$('#scoreGenre').value=k;insts=PRESETS[k].map(o=>mk(o));GID=0;if(k==='badguy')insts.find(i=>i.name==='Vocal chính').revOn=false;
   const lv=LEVELS[k];if(lv)insts.forEach(i=>{if(lv[i.name]){i.db=dbFor(i,lv[i.name]);i.role=lv[i.name];}});
   const dk=DUCKS[k];if(dk)insts.forEach(i=>{const d=dk[i.name];if(d){const t=insts.find(m=>m.name===d[0]);if(t){i.duckTo=t.id;i.duckAmt=d[1];}}});
   const v=insts.findIndex(i=>/vocal/i.test(i.name));sel=v>=0?v:0;msel=new Set([insts[sel]]);showLv(0);
-  markPreset(k);$('#presetNote').innerHTML=NOTES[k]+(/taxman|billie|badguy/.test(k)?'<br><span class="hint">Vị trí và mức là ước lượng khi nghe, không phải số liệu từ session gốc.</span>':'');
+  markPreset(k);$('#presetNote').innerHTML=NOTES[k]+(/taxman|billie|badguy/.test(k)?'<br><span class="hint">Vị trí và mức là ước lượng khi nghe, không phải số liệu từ session gốc.</span>':'')+(LEVELS[k]&&!/taxman|billie|badguy/.test(k)?'<br><span class="hint">Bố cục tham khảo phổ biến, không phải quy tắc. Mỗi bài thực tế sẽ khác.</span>':'')+(REF[k]?`<div class="refSong">Nghe để so sánh: <a href="${REF[k][2]}" target="_blank" rel="noopener"><b>${esc(REF[k][0])}</b> – ${esc(REF[k][1])}</a><span class="hint">Bài nổi tiếng của dòng nhạc này. Mẫu trên là cách xếp chung của dòng nhạc, không phải mô phỏng chính xác bài này.</span></div>`:'');
   refreshUI();};
 $$('#pDrill [data-p],#pSongs [data-p]').forEach(b=>b.onclick=()=>load(b.dataset.p));
 $('#pAdd').onclick=()=>{addInst(N('Nhạc cụ mới',PAL[insts.length%PAL.length],0,300,3000,0,.2,.1,3));const n=$('#eName');if(n){n.focus();n.select();}};
 $('#pClear').onclick=()=>{insts=[];sel=-1;msel=new Set();GID=0;markPreset(null);showLv(0);refreshUI();};
+$('#scoreGenre').onchange=()=>updateConflicts();
+$('#scoreInfo').onclick=()=>{const L=$('#scoreLegend');L.hidden=!L.hidden;$('#scoreInfo').setAttribute('aria-expanded',!L.hidden);};
 $('#monoBass').onchange=e=>{MONO=e.target.checked;updateConflicts();};
 
 
