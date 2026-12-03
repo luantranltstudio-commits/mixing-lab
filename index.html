@@ -195,7 +195,7 @@ button.chip{font:inherit;font-size:13px;color:var(--txt)}
 .techs{display:flex;flex-wrap:wrap;gap:6px}.techNote{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--card2);font-size:13px}
 .phx{margin-top:12px;padding:10px 12px;border-radius:10px;border:1px solid rgba(94,230,197,.3);background:rgba(94,230,197,.06)}.phx h4{margin-top:0}
 #dBack{margin-top:12px;display:block}
-.phCtx{grid-column:1/-1;margin:0;display:flex;gap:14px;align-items:flex-start;padding:10px 14px;border-color:rgba(94,230,197,.4);font-size:13.5px;color:#c9cedb}.phCtx[hidden]{display:none}.phCtx p{margin:3px 0}.phCtx .btns{margin-left:auto;flex:none}.phCtx .vpX{position:static}
+.phCtx{grid-column:1/-1;margin:0;display:flex;gap:14px;align-items:flex-start;padding:10px 14px;border-color:rgba(94,230,197,.4);font-size:13.5px;color:#c9cedb}#phase .phCtx[hidden]{display:none}.phCtx p{margin:3px 0}.phCtx .btns{margin-left:auto;flex:none}.phCtx .vpX{position:static}
 #phase.hasCtx{grid-template-rows:auto minmax(300px,1fr) minmax(330px,1.05fr);height:auto;min-height:calc(100vh - 82px)}
 @media(max-width:900px){.dPop{position:static;width:auto;max-width:none;margin:8px}#drums{grid-template-columns:minmax(0,1fr);height:auto;min-height:0;gap:10px}.dkWrap{flex:none}.dkWrap svg{position:static;height:auto}.dInfo{overflow:visible}#phase.hasCtx{grid-template-rows:none}.phCtx{flex-direction:column}.phCtx .btns{margin-left:0}}
 .dPop{position:absolute;z-index:4;width:300px;max-width:calc(100% - 12px);background:rgba(22,25,32,.97);border:1px solid #3a4150;border-radius:12px;padding:9px 11px 10px;box-shadow:0 10px 28px rgba(0,0,0,.6);font-size:13px;color:#c9cedb}
@@ -1309,7 +1309,7 @@ function gvStep(i,t,dur){const G=GV[GSEL];
     if(k==='sn'&&ch==='g')key='sn_ghost';
     if(k==='hh'&&ch==='o'){H('hh_open',t,v,'kit',{dur:dur*1.6});return;}
     if(ch==='r'){H(key,t,v);H(key,t+dur/2,v*.8);return;}
-    H(key,t,v*(k==='hh'||k==='hs'?.75:1));
+    H(key,t,v*(k==='hh'||k==='hs'?.75:1)*(key==='sn_xstick'?4:key==='sn_ghost'?2:1));
     if(k==='kick'&&(G.s808||G.kick808))s808(t,v,G.s808?44:52,G.s808?1.1:.35);});
   if(i===0&&G.crash&&GBAR%4===0)H('crash',t,.8);}
 function gvTick(){const c=dac(),G=GV[GSEL];if(!G)return;
