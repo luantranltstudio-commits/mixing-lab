@@ -384,7 +384,7 @@ button.chip{font:inherit;font-size:13px;color:var(--txt)}
       </div>
       <div class="dkChips"><span class="hint">Thành phần:</span><span id="dkPartChips" class="chips"></span><span class="hint" style="margin-left:6px">Mic:</span><span id="dkMicChips" class="chips"></span></div>
       <div class="dkGroove"><span class="hint">Nhịp mẫu:</span><span id="gvChips" class="chips"></span><button class="b sm" id="gvPlay" disabled>▶ Phát</button><label class="hint gvBpm">Tempo <input type="range" id="gvBpm" min="50" max="180" value="100"> <b id="gvBpmV">100</b> BPM</label><div class="hint gvNote" id="gvNote">Chọn một dòng nhạc để nghe nhịp trống cơ bản.</div></div>
-      <div class="dkNote hint"><b id="dkPhotoNote" hidden style="color:#feca57">Ảnh minh họa tạm để duyệt giao diện, chưa rõ bản quyền, không đưa lên web. </b>Hình nhìn từ trên xuống, phía sau lưng trống thủ thuận tay phải (đúng góc trống thủ nhìn): hi-hat bên trái, floor tom và ride bên phải. Âm thanh: bộ trống thu thật nhiều mic <a href="https://drumgizmo.org/wiki/doku.php?id=kits:drskit" target="_blank" rel="noopener">DRSKit của DrumGizmo</a> (Lars Muldjord, Bent Bisballe Nyeng), giấy phép <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; đã cắt ngắn và chuẩn hoá âm lượng. Rim shot là ghép tiếng đánh mặt với tiếng gõ vành.</div>
+      <div class="dkNote hint">Hình nhìn từ trên xuống, phía sau lưng trống thủ thuận tay phải (đúng góc trống thủ nhìn): hi-hat bên trái, floor tom và ride bên phải. Âm thanh: bộ trống thu thật nhiều mic <a href="https://drumgizmo.org/wiki/doku.php?id=kits:drskit" target="_blank" rel="noopener">DRSKit của DrumGizmo</a> (Lars Muldjord, Bent Bisballe Nyeng), giấy phép <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; đã cắt ngắn và chuẩn hoá âm lượng. Rim shot là ghép tiếng đánh mặt với tiếng gõ vành.</div>
     </div>
     <div class="card dInfo" id="dInfo"></div>
   </section>
@@ -1341,7 +1341,7 @@ function photoMode(){const svg=$('#dkSvg'),NS='http://www.w3.org/2000/svg',defs=
       const hs=mk();hs.setAttribute('class','hs');ph.appendChild(im);ph.appendChild(hs);g.appendChild(ph);});});
   {const r=document.createElementNS(NS,'rect');[['x',436],['y',538],['width',122],['height',42],['rx',14],['fill','#101114'],['class','phMask']].forEach(([k,v])=>r.setAttribute(k,v));r.style.filter='blur(5px)';svg.insertBefore(r,svg.querySelector('.hw'));}
   $('#drums').classList.add('photo');
-  $('#dkPhotoNote').hidden=false;}
+  }
 {const im=new Image();im.onload=photoMode;im.src=PHOTO;}
 
 function loop(){if(!$('main').offsetParent&&getComputedStyle($('main')).display==='none'){requestAnimationFrame(loop);return;}try{if(TAB==='phase')drawPhase(performance.now());else if(TAB==='drums')PH.last=performance.now();else{PH.last=performance.now();drawSpace();drawTop();}}catch(err){console.error(err);}requestAnimationFrame(loop);}
