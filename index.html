@@ -123,9 +123,9 @@ button.b.sm{min-height:28px;padding:3px 10px;font-size:12.5px}
 /* ---------- điện thoại / màn hình hẹp ---------- */
 .sheetBar{display:none}.mpop{display:none}
 @media(max-width:900px){
-  body:not(.tab-phase){display:flex;flex-direction:column;height:100vh;height:100svh;overflow:hidden}
+  body:not(.tab-phase):not(.tab-drums){display:flex;flex-direction:column;height:100vh;height:100svh;overflow:hidden}
   header{padding:7px 12px;flex:none;align-items:center}.brand{font-size:15.5px}.tab{padding:2px 10px;font-size:13px;min-height:30px}
-  body:not(.tab-phase) main{flex:1;min-height:0;width:100%;padding:8px 8px 62px}
+  body:not(.tab-phase):not(.tab-drums) main{flex:1;min-height:0;width:100%;padding:8px 8px 62px}
   .grid{display:block;height:100%;min-height:0}
   .stage{height:100%;min-height:0}.stage .card-h{padding:6px 10px;font-size:13.5px}.stage .card-h .hint{display:none}
   .topWrap{flex:0 0 40%;min-height:0}
@@ -171,12 +171,60 @@ button.b.sm{min-height:28px;padding:3px 10px;font-size:12.5px}
 .scoreLegend{font-size:12.5px;color:#c9cedb;background:var(--card2);border-radius:8px;padding:8px 10px;margin-bottom:8px}.scoreLegend p{margin:0 0 6px}.scoreLegend b{color:var(--txt)}
 .tierRow{margin:3px 0;padding-left:16px;text-indent:-16px}.tierRow i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
 .refSong{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--card2);font-size:13px;color:#c9cedb}.refSong a{color:var(--acc);text-decoration:none}.refSong a:hover{text-decoration:underline}.refSong .hint{display:block;margin-top:3px;font-size:12px}
+/* ---------- tab Bộ trống ---------- */
+#drums{display:none;grid-template-columns:minmax(0,1fr) 390px;gap:16px;height:calc(100vh - 82px);min-height:560px}
+body.tab-drums .grid{display:none}body.tab-drums #drums{display:grid}
+.dkCard{display:flex;flex-direction:column;margin:0;min-height:0}
+.dkWrap{position:relative;flex:1;min-height:0}.dkWrap svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dkT{margin:0;font-size:13px;font-weight:400}.dkT input{accent-color:var(--acc)}
+.dkChips{padding:8px 12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dkNote{padding:0 12px 10px;font-size:12px}
+.dkGroove{padding:8px 12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}.gvBpm{display:flex;align-items:center;gap:6px;margin-left:auto}.gvBpm input{width:120px}.gvNote{flex-basis:100%;font-size:12.5px;color:#c9cedb}.chip.gv.on{background:var(--acc);color:#0b0d10;border-color:var(--acc)}
+button.chip{font:inherit;font-size:13px;color:var(--txt)}
+#dkSvg .part{cursor:pointer;outline:none;transition:filter .15s}#dkSvg .part:hover,#dkSvg .part:focus-visible{filter:brightness(1.3)}
+#dkSvg .part.sel{filter:drop-shadow(0 0 7px #5ee6c5) brightness(1.15)}
+#dkSvg .part.hit{transform-box:fill-box;transform-origin:center;animation:dkHit .2s ease-out}@keyframes dkHit{40%{transform:translateY(3px) scale(.985)}}
+#dkSvg .mics,#dkSvg .lab,#dkSvg .mlab{display:none}#drums.showMics #dkSvg .mics{display:inline}
+#drums.showLabs #dkSvg .lab{display:inline}#drums:not(.showMics) #dkSvg .mlab{display:none}
+#dkSvg .lab text{fill:#fff;font-size:21px;font-weight:800;letter-spacing:.03em;font-family:'Roboto Condensed','Arial Narrow',system-ui,sans-serif;paint-order:stroke;stroke:#0e1014;stroke-width:5px;stroke-linejoin:round;pointer-events:none}#dkSvg .lab.dark text{fill:#14161b;stroke:none}#dkSvg .mlab text{fill:#5ee6c5;font-size:14px;font-weight:700;letter-spacing:0}
+.dTip{position:absolute;transform:translate(-50%,-100%);background:rgba(22,25,32,.96);border:1px solid #3a4150;border-radius:8px;padding:5px 10px;font-size:13px;pointer-events:none;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.5);z-index:3}
+.dInfo{overflow:auto;margin:0;padding:14px 16px;font-size:14px;color:#c9cedb;line-height:1.55}.dInfo b{color:var(--txt)}.dInfo p{margin:6px 0 10px}
+.dH{margin:0;font-size:19px;color:var(--txt)}
+.dInfo h4{margin:14px 0 4px;font-size:12px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.04em}
+.dTop{display:flex;align-items:center;gap:10px}.dTop .b{margin-left:auto}.dDot{width:14px;height:14px;border-radius:50%;flex:none}
+.techs{display:flex;flex-wrap:wrap;gap:6px}.techNote{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--card2);font-size:13px}
+.phx{margin-top:12px;padding:10px 12px;border-radius:10px;border:1px solid rgba(94,230,197,.3);background:rgba(94,230,197,.06)}.phx h4{margin-top:0}
+#dBack{margin-top:12px;display:block}
+.phCtx{grid-column:1/-1;margin:0;display:flex;gap:14px;align-items:flex-start;padding:10px 14px;border-color:rgba(94,230,197,.4);font-size:13.5px;color:#c9cedb}.phCtx[hidden]{display:none}.phCtx p{margin:3px 0}.phCtx .btns{margin-left:auto;flex:none}.phCtx .vpX{position:static}
+#phase.hasCtx{grid-template-rows:auto minmax(300px,1fr) minmax(330px,1.05fr);height:auto;min-height:calc(100vh - 82px)}
+@media(max-width:900px){.dPop{position:static;width:auto;max-width:none;margin:8px}#drums{grid-template-columns:minmax(0,1fr);height:auto;min-height:0;gap:10px}.dkWrap{flex:none}.dkWrap svg{position:static;height:auto}.dInfo{overflow:visible}#phase.hasCtx{grid-template-rows:none}.phCtx{flex-direction:column}.phCtx .btns{margin-left:0}}
+.dPop{position:absolute;z-index:4;width:300px;max-width:calc(100% - 12px);background:rgba(22,25,32,.97);border:1px solid #3a4150;border-radius:12px;padding:9px 11px 10px;box-shadow:0 10px 28px rgba(0,0,0,.6);font-size:13px;color:#c9cedb}
+.dPop[hidden]{display:none}.dpH{display:flex;align-items:center;gap:8px}.dpH b{color:var(--txt);font-size:14.5px}.dpH .b{margin-left:auto;min-height:26px}.dpH .vpX{position:static}
+.dpL{font-size:11px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin:8px 0 5px}
+.dPop .techs .b{min-height:28px;padding:3px 9px;font-size:12.5px}.dpNote{margin-top:8px;padding:7px 9px;border-radius:8px;background:var(--card2);line-height:1.45}.dpNote b{color:var(--txt)}
+.tgen{display:block;margin-top:4px;color:#feca57;font-size:12.5px}
+@media(max-width:900px){.dPop{position:static!important;width:auto;max-width:none;margin:8px}}
+#dkSvg .wob{transform-box:fill-box;transform-origin:center;animation:dkWob .85s ease-out}
+@keyframes dkWob{0%{transform:none}10%{transform:scale(.95) rotate(-6deg);filter:brightness(1.45)}28%{transform:scale(1.025) rotate(4deg);filter:brightness(1.2)}48%{transform:scale(.99) rotate(-2.5deg)}70%{transform:rotate(1deg)}100%{transform:none;filter:none}}
+#dkSvg .rip{fill:none;stroke:#fff;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:dkRip .45s ease-out forwards;pointer-events:none}
+@keyframes dkRip{from{transform:scale(.2);opacity:.9}to{transform:scale(1.02);opacity:0}}
+#kpedal,#hpedal{transform-box:fill-box;transform-origin:50% 100%;transition:transform .06s}#kpedal.press,#hpedal.press{transform:scaleY(.78)}
+#dkSvg .part[data-id="hihat"]{transform-box:fill-box;transform-origin:center;transition:transform .12s}#dkSvg .part[data-id="hihat"].hhopen{transform:scale(1.07)}
+.micSeg{display:flex;flex-wrap:wrap;gap:5px}.micSeg .b{min-height:28px;padding:3px 9px;font-size:12.5px}.dkNote a{color:var(--acc)}
+@media(prefers-reduced-motion:reduce){#dkSvg .wob,#dkSvg .rip,#dkSvg .hit{animation:none}}
+#drums.photo #dkSvg .part:not(.mic)>:not(.ph),#drums.photo #dkSvg .hw,#drums.photo #dkSvg .labs .lab:not(.mlab){display:none}
+#drums.photo .dkT:has(#dkLabs){display:none}#drums.photo #dkSvg .labs .mlab{display:none}#drums.photo.showMics #dkSvg .labs .mlab{display:inline}
+#dkSvg .ph{transform-box:view-box}#dkSvg .hs{fill:transparent;stroke:none}
+#drums.photo #dkSvg .part.sel .hs{stroke:#5ee6c5;stroke-width:4;filter:drop-shadow(0 0 8px #5ee6c5)}#drums.photo #dkSvg .part.sel{filter:none}
+#drums.photo #dkSvg .part:hover .hs{stroke:rgba(255,255,255,.6);stroke-width:2}
+#dkSvg .ph.hit{animation:dkHitP .18s ease-out}@keyframes dkHitP{40%{transform:scale(.975)}}
+#dkSvg .ph.hhopen{transform:scale(1.06);transition:transform .12s}
 </style>
 </head>
 <body>
 <header>
   <div class="brand">Luân Trần Mixing Lab</div>
-  <nav class="tabs" role="tablist" aria-label="Chế độ"><button class="tab" role="tab" aria-selected="true" data-t="mix">Không gian mix</button><button class="tab" role="tab" aria-selected="false" data-t="phase">Phase</button></nav>
+  <nav class="tabs" role="tablist" aria-label="Chế độ"><button class="tab" role="tab" aria-selected="true" data-t="mix">Không gian mix</button><button class="tab" role="tab" aria-selected="false" data-t="phase">Phase</button><button class="tab" role="tab" aria-selected="false" data-t="drums">Bộ trống</button></nav>
 </header>
 <main>
   <div class="grid">
@@ -260,6 +308,7 @@ button.b.sm{min-height:28px;padding:3px 10px;font-size:12.5px}
     </aside>
   </div>
   <section id="phase" aria-label="Phase">
+    <div class="card phCtx" id="phCtx" hidden></div>
     <div class="card" id="phCircle"><div class="card-h">Pha là vị trí trên vòng tròn <span class="btns"><button class="b sm" id="phPause">Tạm dừng</button></span></div>
       <div class="pwrap"><canvas id="cvCircle" aria-label="Điểm quay trên vòng tròn tạo ra sóng sine"></canvas></div>
       <div class="pnote">Sóng âm là dao động lặp đi lặp lại. Hình dung một điểm quay đều trên vòng tròn: mỗi vòng là <b>một chu kỳ = 360°</b>. Đem độ cao của điểm vẽ sang phải theo thời gian sẽ ra <b>sóng sine</b>. <b>Pha</b> là vị trí của điểm trong chu kỳ: 0° bắt đầu, 90° đỉnh dương, 180° về 0, 270° đáy âm, 360° hết một vòng. Kéo điểm trên vòng tròn hoặc trên sóng để xem từng góc.</div></div>
@@ -278,6 +327,66 @@ button.b.sm{min-height:28px;padding:3px 10px;font-size:12.5px}
           <div>Hai sóng giống hệt nhau cộng lại: <b>cùng pha (0°)</b> thì biên độ gấp đôi, to hơn 6 dB. <b>Lệch 180°</b> (ngược pha) thì đỉnh gặp đáy, triệt tiêu hoàn toàn. Ở giữa là cộng hoặc trừ một phần.</div>
           <div>Trong mix, lệch pha hay gặp khi hai mic thu cùng một nguồn ở khoảng cách khác nhau: snare trên/dưới, kick in/out, DI và amp bass. Cùng một độ trễ nhưng mỗi tần số lệch một góc khác nhau, nên có dải bị hụt, có dải được tăng (comb filter).</div>
         </div></div></div>
+  </section>
+  <section id="drums" aria-label="Bộ trống">
+    <div class="card dkCard"><div class="card-h">Bộ trống cơ bản <span class="btns"><span class="hint" id="dkStatus" hidden></span><label class="check dkT"><input type="checkbox" id="dkLabs" checked> Hiện tên</label></span></div>
+      <div class="dkWrap" id="dkWrap">
+        <svg id="dkSvg" viewBox="0 0 1200 630" role="img" aria-label="Bộ trống nhìn từ trên xuống, phía sau lưng trống thủ. Bấm vào từng phần để xem tên và nghe thử">
+          <defs>
+            <radialGradient id="gCym" cx="46%" cy="42%" r="62%"><stop offset="0" stop-color="#f6e2a8"/><stop offset=".45" stop-color="#d7ad55"/><stop offset=".8" stop-color="#a77a2c"/><stop offset="1" stop-color="#6b4d17"/></radialGradient>
+            <radialGradient id="gBell" cx="40%" cy="35%"><stop offset="0" stop-color="#fff3cf"/><stop offset="1" stop-color="#b8892f"/></radialGradient>
+            <radialGradient id="gSkin" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#fbfaf6"/><stop offset=".75" stop-color="#e4e0d6"/><stop offset="1" stop-color="#bdb7aa"/></radialGradient>
+            <linearGradient id="gFloor" x1="0" x2="1"><stop offset="0" stop-color="#140f0c"/><stop offset=".5" stop-color="#21170f"/><stop offset="1" stop-color="#120d0a"/></linearGradient>
+            <pattern id="pRug" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="36" height="36" fill="#2a2016"/><rect x="2" y="2" width="32" height="32" fill="none" stroke="#4a3a26" stroke-width="2"/><circle cx="18" cy="18" r="5" fill="#3d3020"/></pattern>
+          </defs>
+          <rect width="1200" height="630" fill="url(#gFloor)"/>
+          <path d="M0 60H1200M0 180H1200M0 300H1200M0 420H1200M0 540H1200" stroke="#000" stroke-opacity=".25"/>
+          <rect x="200" y="215" width="800" height="430" fill="url(#pRug)" opacity=".75" rx="6"/>
+          <g class="hw" stroke="#6b7280" stroke-width="6" stroke-linecap="round" fill="none">
+            <path d="M280 120L330 300M830 140L790 330M1000 300L930 470M225 302L300 470"/>
+            <path d="M600 470V570"/><rect id="kpedal" x="583" y="480" width="34" height="80" rx="6" fill="#9aa1ad" stroke="none"/>
+            <g transform="rotate(-18 345 495)"><rect id="hpedal" x="330" y="455" width="30" height="80" rx="6" fill="#9aa1ad" stroke="none"/></g>
+          </g>
+          <g class="part" data-id="kick" tabindex="0" role="button" aria-label="Kick / Bass Drum">
+            <rect x="516" y="250" width="168" height="225" rx="10" fill="#1b1e25" stroke="#3a3f4a" stroke-width="3"/>
+                        <path d="M530 258V468M670 258V468" stroke="#9aa1ad" stroke-width="2" stroke-dasharray="2 14"/>
+            <ellipse cx="600" cy="468" rx="84" ry="12" fill="#2a2f3a" stroke="#9aa1ad" stroke-width="3"/>
+          </g>
+          <g class="part" data-id="tom1" tabindex="0" role="button" aria-label="High Tom"><circle cx="469" cy="186" r="71" fill="#000" opacity=".45"/><circle cx="465" cy="178" r="70" fill="#1b1e25" stroke="#3a3f4a" stroke-width="2"/><circle cx="529.7" cy="191.1" r="3.2" fill="#9aa1ad"/><circle cx="501.5" cy="233.0" r="3.2" fill="#9aa1ad"/><circle cx="451.9" cy="242.7" r="3.2" fill="#9aa1ad"/><circle cx="410.0" cy="214.5" r="3.2" fill="#9aa1ad"/><circle cx="400.3" cy="164.9" r="3.2" fill="#9aa1ad"/><circle cx="428.5" cy="123.0" r="3.2" fill="#9aa1ad"/><circle cx="478.1" cy="113.3" r="3.2" fill="#9aa1ad"/><circle cx="520.0" cy="141.5" r="3.2" fill="#9aa1ad"/><circle cx="465" cy="178" r="62" fill="url(#gSkin)" stroke="#0e1014" stroke-width="5"/></g>
+          <g class="part" data-id="tom2" tabindex="0" role="button" aria-label="Mid Tom"><circle cx="626" cy="200" r="81" fill="#000" opacity=".45"/><circle cx="622" cy="192" r="80" fill="#1b1e25" stroke="#3a3f4a" stroke-width="2"/><circle cx="696.5" cy="207.1" r="3.2" fill="#9aa1ad"/><circle cx="664.0" cy="255.3" r="3.2" fill="#9aa1ad"/><circle cx="606.9" cy="266.5" r="3.2" fill="#9aa1ad"/><circle cx="558.7" cy="234.0" r="3.2" fill="#9aa1ad"/><circle cx="547.5" cy="176.9" r="3.2" fill="#9aa1ad"/><circle cx="580.0" cy="128.7" r="3.2" fill="#9aa1ad"/><circle cx="637.1" cy="117.5" r="3.2" fill="#9aa1ad"/><circle cx="685.3" cy="150.0" r="3.2" fill="#9aa1ad"/><circle cx="622" cy="192" r="72" fill="url(#gSkin)" stroke="#0e1014" stroke-width="5"/></g>
+          <g class="part" data-id="snare" tabindex="0" role="button" aria-label="Snare Drum"><circle cx="436" cy="360" r="97" fill="#000" opacity=".45"/><circle cx="432" cy="352" r="96" fill="#2a2f3a" stroke="#3a3f4a" stroke-width="2"/><circle cx="522.2" cy="370.3" r="3.2" fill="#9aa1ad"/><circle cx="494.2" cy="419.8" r="3.2" fill="#9aa1ad"/><circle cx="442.5" cy="443.4" r="3.2" fill="#9aa1ad"/><circle cx="386.8" cy="432.1" r="3.2" fill="#9aa1ad"/><circle cx="348.3" cy="390.2" r="3.2" fill="#9aa1ad"/><circle cx="341.8" cy="333.7" r="3.2" fill="#9aa1ad"/><circle cx="369.8" cy="284.2" r="3.2" fill="#9aa1ad"/><circle cx="421.5" cy="260.6" r="3.2" fill="#9aa1ad"/><circle cx="477.2" cy="271.9" r="3.2" fill="#9aa1ad"/><circle cx="515.7" cy="313.8" r="3.2" fill="#9aa1ad"/><circle cx="432" cy="352" r="88" fill="url(#gSkin)" stroke="#0e1014" stroke-width="5"/></g>
+          <g class="part" data-id="floor" tabindex="0" role="button" aria-label="Floor Tom"><circle cx="746" cy="400" r="109" fill="#000" opacity=".45"/><circle cx="742" cy="392" r="108" fill="#1b1e25" stroke="#3a3f4a" stroke-width="2"/><circle cx="843.9" cy="412.7" r="3.2" fill="#9aa1ad"/><circle cx="812.3" cy="468.6" r="3.2" fill="#9aa1ad"/><circle cx="753.8" cy="495.3" r="3.2" fill="#9aa1ad"/><circle cx="690.9" cy="482.6" r="3.2" fill="#9aa1ad"/><circle cx="647.4" cy="435.2" r="3.2" fill="#9aa1ad"/><circle cx="640.1" cy="371.3" r="3.2" fill="#9aa1ad"/><circle cx="671.7" cy="315.4" r="3.2" fill="#9aa1ad"/><circle cx="730.2" cy="288.7" r="3.2" fill="#9aa1ad"/><circle cx="793.1" cy="301.4" r="3.2" fill="#9aa1ad"/><circle cx="836.6" cy="348.8" r="3.2" fill="#9aa1ad"/><circle cx="742" cy="392" r="100" fill="url(#gSkin)" stroke="#0e1014" stroke-width="5"/></g>
+          <g class="part" data-id="hihat" tabindex="0" role="button" aria-label="Hi-Hat"><circle cx="222" cy="305" r="96" fill="url(#gCym)" stroke="#6b4d17" stroke-width="2"/><path d="M222 305L315.1 305.0" stroke="#fff" stroke-opacity=".07" stroke-width="17.3"/><path d="M222 305L287.9 370.8" stroke="#fff" stroke-opacity=".07" stroke-width="17.3"/><path d="M222 305L222.1 398.1" stroke="#fff" stroke-opacity=".07" stroke-width="17.3"/><path d="M222 305L156.2 370.9" stroke="#fff" stroke-opacity=".07" stroke-width="17.3"/><path d="M222 305L128.9 305.1" stroke="#fff" stroke-opacity=".07" stroke-width="17.3"/><path d="M222 305L156.0 239.3" stroke="#fff" stroke-opacity=".07" stroke-width="17.3"/><path d="M222 305L221.8 211.9" stroke="#fff" stroke-opacity=".07" stroke-width="17.3"/><path d="M222 305L287.7 239.0" stroke="#fff" stroke-opacity=".07" stroke-width="17.3"/><circle cx="222" cy="305" r="88.3" fill="none" stroke="#5a4214" stroke-opacity=".18" stroke-width="1"/><circle cx="222" cy="305" r="76.8" fill="none" stroke="#5a4214" stroke-opacity=".18" stroke-width="1"/><circle cx="222" cy="305" r="65.3" fill="none" stroke="#5a4214" stroke-opacity=".18" stroke-width="1"/><circle cx="222" cy="305" r="53.8" fill="none" stroke="#5a4214" stroke-opacity=".18" stroke-width="1"/><circle cx="222" cy="305" r="42.2" fill="none" stroke="#5a4214" stroke-opacity=".18" stroke-width="1"/><circle cx="222" cy="305" r="21.1" fill="url(#gBell)"/><circle cx="222" cy="305" r="6" fill="#1b1d22"/></g>
+          <g class="part" data-id="crash" tabindex="0" role="button" aria-label="Crash Cymbal"><circle cx="282" cy="118" r="104" fill="url(#gCym)" stroke="#6b4d17" stroke-width="2"/><path d="M282 118L382.9 118.0" stroke="#fff" stroke-opacity=".07" stroke-width="18.7"/><path d="M282 118L353.4 189.3" stroke="#fff" stroke-opacity=".07" stroke-width="18.7"/><path d="M282 118L282.1 218.9" stroke="#fff" stroke-opacity=".07" stroke-width="18.7"/><path d="M282 118L210.8 189.4" stroke="#fff" stroke-opacity=".07" stroke-width="18.7"/><path d="M282 118L181.1 118.2" stroke="#fff" stroke-opacity=".07" stroke-width="18.7"/><path d="M282 118L210.5 46.8" stroke="#fff" stroke-opacity=".07" stroke-width="18.7"/><path d="M282 118L281.8 17.1" stroke="#fff" stroke-opacity=".07" stroke-width="18.7"/><path d="M282 118L353.1 46.5" stroke="#fff" stroke-opacity=".07" stroke-width="18.7"/><circle cx="282" cy="118" r="95.7" fill="none" stroke="#5a4214" stroke-opacity=".18" stroke-width="1"/><circle cx="282" cy="118" r="83.2" fill="none" stroke="#5a4214" stroke-opacity=".18" stroke-width="1"/><circle cx="282" cy="118" r="70.7" fill="none" stroke="#5a4214" stroke-opacity=".18" stroke-width="1"/><circle cx="282" cy="118" r="58.2" fill="none" stroke="#5a4214" stroke-opacity=".18" stroke-width="1"/><circle cx="282" cy="118" r="45.8" fill="none" stroke="#5a4214" stroke-opacity=".18" stroke-width="1"/><circle cx="282" cy="118" r="22.9" fill="url(#gBell)"/><circle cx="282" cy="118" r="6" fill="#1b1d22"/></g>
+          <g class="part" data-id="ride" tabindex="0" role="button" aria-label="Ride Cymbal"><circle cx="838" cy="140" r="124" fill="url(#gCym)" stroke="#6b4d17" stroke-width="2"/><path d="M838 140L958.3 140.0" stroke="#fff" stroke-opacity=".07" stroke-width="22.3"/><path d="M838 140L923.1 225.0" stroke="#fff" stroke-opacity=".07" stroke-width="22.3"/><path d="M838 140L838.1 260.3" stroke="#fff" stroke-opacity=".07" stroke-width="22.3"/><path d="M838 140L753.1 225.2" stroke="#fff" stroke-opacity=".07" stroke-width="22.3"/><path d="M838 140L717.7 140.2" stroke="#fff" stroke-opacity=".07" stroke-width="22.3"/><path d="M838 140L752.8 55.1" stroke="#fff" stroke-opacity=".07" stroke-width="22.3"/><path d="M838 140L837.7 19.7" stroke="#fff" stroke-opacity=".07" stroke-width="22.3"/><path d="M838 140L922.8 54.7" stroke="#fff" stroke-opacity=".07" stroke-width="22.3"/><circle cx="838" cy="140" r="114.1" fill="none" stroke="#5a4214" stroke-opacity=".18" stroke-width="1"/><circle cx="838" cy="140" r="99.2" fill="none" stroke="#5a4214" stroke-opacity=".18" stroke-width="1"/><circle cx="838" cy="140" r="84.3" fill="none" stroke="#5a4214" stroke-opacity=".18" stroke-width="1"/><circle cx="838" cy="140" r="69.4" fill="none" stroke="#5a4214" stroke-opacity=".18" stroke-width="1"/><circle cx="838" cy="140" r="54.6" fill="none" stroke="#5a4214" stroke-opacity=".18" stroke-width="1"/><circle cx="838" cy="140" r="27.3" fill="url(#gBell)"/><circle cx="838" cy="140" r="6" fill="#1b1d22"/></g>
+          <g class="part" data-id="crash" tabindex="0" role="button" aria-label="Crash Cymbal"><circle cx="1015" cy="312" r="116" fill="url(#gCym)" stroke="#6b4d17" stroke-width="2"/><path d="M1015 312L1127.5 312.0" stroke="#fff" stroke-opacity=".07" stroke-width="20.9"/><path d="M1015 312L1094.6 391.5" stroke="#fff" stroke-opacity=".07" stroke-width="20.9"/><path d="M1015 312L1015.1 424.5" stroke="#fff" stroke-opacity=".07" stroke-width="20.9"/><path d="M1015 312L935.5 391.7" stroke="#fff" stroke-opacity=".07" stroke-width="20.9"/><path d="M1015 312L902.5 312.2" stroke="#fff" stroke-opacity=".07" stroke-width="20.9"/><path d="M1015 312L935.3 232.6" stroke="#fff" stroke-opacity=".07" stroke-width="20.9"/><path d="M1015 312L1014.7 199.5" stroke="#fff" stroke-opacity=".07" stroke-width="20.9"/><path d="M1015 312L1094.3 232.2" stroke="#fff" stroke-opacity=".07" stroke-width="20.9"/><circle cx="1015" cy="312" r="106.7" fill="none" stroke="#5a4214" stroke-opacity=".18" stroke-width="1"/><circle cx="1015" cy="312" r="92.8" fill="none" stroke="#5a4214" stroke-opacity=".18" stroke-width="1"/><circle cx="1015" cy="312" r="78.9" fill="none" stroke="#5a4214" stroke-opacity=".18" stroke-width="1"/><circle cx="1015" cy="312" r="65.0" fill="none" stroke="#5a4214" stroke-opacity=".18" stroke-width="1"/><circle cx="1015" cy="312" r="51.0" fill="none" stroke="#5a4214" stroke-opacity=".18" stroke-width="1"/><circle cx="1015" cy="312" r="25.5" fill="url(#gBell)"/><circle cx="1015" cy="312" r="6" fill="#1b1d22"/></g>
+          <g class="mics">
+            <g class="part mic" data-id="kickIn" tabindex="0" role="button" aria-label="Kick In"><g transform="translate(600 430) rotate(-90) scale(1)"><rect x="-4" y="-7" width="36" height="14" rx="7" fill="#d1d8e0" stroke="#0e1014" stroke-width="1.5"/><circle cx="-4" cy="0" r="9" fill="#8f97a8" stroke="#0e1014" stroke-width="1.5"/></g></g>
+            <g class="part mic" data-id="kickOut" tabindex="0" role="button" aria-label="Kick Out"><path d="M600 248V200" stroke="#5ee6c5" stroke-dasharray="3 4" opacity=".6"/><g transform="translate(600 30) rotate(90) scale(1.2)"><rect x="-4" y="-7" width="36" height="14" rx="7" fill="#d1d8e0" stroke="#0e1014" stroke-width="1.5"/><circle cx="-4" cy="0" r="9" fill="#8f97a8" stroke="#0e1014" stroke-width="1.5"/></g></g>
+            <g class="part mic" data-id="snareTop" tabindex="0" role="button" aria-label="Snare Top"><g transform="translate(500 282) rotate(135) scale(1)"><rect x="-4" y="-7" width="36" height="14" rx="7" fill="#d1d8e0" stroke="#0e1014" stroke-width="1.5"/><circle cx="-4" cy="0" r="9" fill="#8f97a8" stroke="#0e1014" stroke-width="1.5"/></g></g>
+            <g class="part mic" data-id="snareBot" tabindex="0" role="button" aria-label="Snare Bottom"><g opacity=".75" stroke-dasharray="4 3"><g transform="translate(372 428) rotate(-45) scale(1)"><rect x="-4" y="-7" width="36" height="14" rx="7" fill="#d1d8e0" stroke="#0e1014" stroke-width="1.5"/><circle cx="-4" cy="0" r="9" fill="#8f97a8" stroke="#0e1014" stroke-width="1.5"/></g></g></g>
+            <g class="part mic" data-id="hhMic" tabindex="0" role="button" aria-label="Hi-Hat mic"><g transform="translate(160 240) rotate(45) scale(1)"><rect x="-4" y="-7" width="36" height="14" rx="7" fill="#d1d8e0" stroke="#0e1014" stroke-width="1.5"/><circle cx="-4" cy="0" r="9" fill="#8f97a8" stroke="#0e1014" stroke-width="1.5"/></g></g>
+            <g class="part mic" data-id="tomMic" tabindex="0" role="button" aria-label="Tom mics"><g transform="translate(512 232) rotate(-130) scale(0.9)"><rect x="-4" y="-7" width="36" height="14" rx="7" fill="#d1d8e0" stroke="#0e1014" stroke-width="1.5"/><circle cx="-4" cy="0" r="9" fill="#8f97a8" stroke="#0e1014" stroke-width="1.5"/></g><g transform="translate(690 252) rotate(-50) scale(0.9)"><rect x="-4" y="-7" width="36" height="14" rx="7" fill="#d1d8e0" stroke="#0e1014" stroke-width="1.5"/><circle cx="-4" cy="0" r="9" fill="#8f97a8" stroke="#0e1014" stroke-width="1.5"/></g><g transform="translate(842 322) rotate(-150) scale(0.9)"><rect x="-4" y="-7" width="36" height="14" rx="7" fill="#d1d8e0" stroke="#0e1014" stroke-width="1.5"/><circle cx="-4" cy="0" r="9" fill="#8f97a8" stroke="#0e1014" stroke-width="1.5"/></g></g>
+            <g class="part mic" data-id="overhead" tabindex="0" role="button" aria-label="Overhead">
+              <circle cx="318" cy="245" r="44" fill="#5ee6c5" fill-opacity=".08" stroke="#5ee6c5" stroke-dasharray="5 5"/><circle cx="905" cy="250" r="44" fill="#5ee6c5" fill-opacity=".08" stroke="#5ee6c5" stroke-dasharray="5 5"/>
+              <g transform="translate(303 245) rotate(0) scale(1.1)"><rect x="-4" y="-7" width="36" height="14" rx="7" fill="#d1d8e0" stroke="#0e1014" stroke-width="1.5"/><circle cx="-4" cy="0" r="9" fill="#8f97a8" stroke="#0e1014" stroke-width="1.5"/></g><g transform="translate(890 250) rotate(0) scale(1.1)"><rect x="-4" y="-7" width="36" height="14" rx="7" fill="#d1d8e0" stroke="#0e1014" stroke-width="1.5"/><circle cx="-4" cy="0" r="9" fill="#8f97a8" stroke="#0e1014" stroke-width="1.5"/></g></g>
+            <g class="part mic" data-id="room" tabindex="0" role="button" aria-label="Room"><g transform="translate(34 34) rotate(45) scale(1.05)"><rect x="-4" y="-7" width="36" height="14" rx="7" fill="#d1d8e0" stroke="#0e1014" stroke-width="1.5"/><circle cx="-4" cy="0" r="9" fill="#8f97a8" stroke="#0e1014" stroke-width="1.5"/></g><g transform="translate(1166 34) rotate(135) scale(1.05)"><rect x="-4" y="-7" width="36" height="14" rx="7" fill="#d1d8e0" stroke="#0e1014" stroke-width="1.5"/><circle cx="-4" cy="0" r="9" fill="#8f97a8" stroke="#0e1014" stroke-width="1.5"/></g></g>
+          </g>
+          <g id="dkFx"></g>
+          <g class="labs">
+            <g class="lab"><text x="170" y="60" text-anchor="end">CRASH</text><text x="170" y="84" text-anchor="end">CYMBAL</text></g><g class="lab"><text x="114" y="312" text-anchor="end">HI-HAT</text></g><g class="lab dark"><text x="465" y="183" text-anchor="middle">HIGH TOM</text></g><g class="lab dark"><text x="622" y="197" text-anchor="middle">MID TOM</text></g><g class="lab dark"><text x="432" y="358" text-anchor="middle">SNARE DRUM</text></g>
+            <g class="lab"><text x="581" y="318" text-anchor="middle">KICK /</text><text x="581" y="342" text-anchor="middle">BASS</text><text x="581" y="366" text-anchor="middle">DRUM</text></g><g class="lab dark"><text x="742" y="398" text-anchor="middle">FLOOR TOM</text></g><g class="lab"><text x="975" y="70" text-anchor="start">RIDE</text><text x="975" y="94" text-anchor="start">CYMBAL</text></g><g class="lab"><text x="1100" y="470" text-anchor="middle">CRASH</text><text x="1100" y="494" text-anchor="middle">CYMBAL</text></g>
+            <g class="lab mlab"><text x="600" y="92" text-anchor="middle">Kick Out</text></g><g class="lab mlab"><text x="600" y="405" text-anchor="middle">Kick In</text></g><g class="lab mlab"><text x="455" y="300" text-anchor="middle">Snare Top</text></g><g class="lab mlab"><text x="300" y="455" text-anchor="middle">Snare Bottom (dưới đáy)</text></g>
+            <g class="lab mlab"><text x="150" y="212" text-anchor="middle">Hi-Hat mic</text></g><g class="lab mlab"><text x="318" y="194" text-anchor="middle">Overhead L</text></g><g class="lab mlab"><text x="905" y="199" text-anchor="middle">Overhead R</text></g><g class="lab mlab"><text x="22" y="86" text-anchor="start">Room</text></g><g class="lab mlab"><text x="1178" y="86" text-anchor="end">Room</text></g><g class="lab mlab"><text x="900" y="360" text-anchor="start">Tom mics</text></g>
+          </g>
+        </svg>
+        <div class="dTip" id="dTip" hidden></div><div class="dPop" id="dPop" hidden></div>
+      </div>
+      <div class="dkChips"><span class="hint">Thành phần:</span><span id="dkPartChips" class="chips"></span><span class="hint" style="margin-left:6px">Mic:</span><span id="dkMicChips" class="chips"></span></div>
+      <div class="dkGroove"><span class="hint">Nhịp mẫu:</span><span id="gvChips" class="chips"></span><button class="b sm" id="gvPlay" disabled>▶ Phát</button><label class="hint gvBpm">Tempo <input type="range" id="gvBpm" min="50" max="180" value="100"> <b id="gvBpmV">100</b> BPM</label><div class="hint gvNote" id="gvNote">Chọn một dòng nhạc để nghe nhịp trống cơ bản.</div></div>
+      <div class="dkNote hint"><b id="dkPhotoNote" hidden style="color:#feca57">Ảnh minh họa tạm để duyệt giao diện, chưa rõ bản quyền, không đưa lên web. </b>Hình nhìn từ trên xuống, phía sau lưng trống thủ thuận tay phải (đúng góc trống thủ nhìn): hi-hat bên trái, floor tom và ride bên phải. Âm thanh: bộ trống thu thật nhiều mic <a href="https://drumgizmo.org/wiki/doku.php?id=kits:drskit" target="_blank" rel="noopener">DRSKit của DrumGizmo</a> (Lars Muldjord, Bent Bisballe Nyeng), giấy phép <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; đã cắt ngắn và chuẩn hoá âm lượng. Rim shot là ghép tiếng đánh mặt với tiếng gõ vành.</div>
+    </div>
+    <div class="card dInfo" id="dInfo"></div>
   </section>
 </main>
 
@@ -551,7 +660,7 @@ cv.addEventListener('pointermove',e=>{const p=ptr(cv,e);
 const endDrag=()=>{if(drag&&drag.t==='box'){finishBox(drag,insts.filter(i=>!i.hidden).map(i=>{const s=shape(i);return {i,x:s.x,y:s.y};}));refreshUI();}drag=null;cv.style.cursor='grab';};
 cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
 cv.addEventListener('wheel',e=>{if(!G)return;const k=hit(ptr(cv,e)),t=k>=0?k:sel;if(t<0||!insts[t])return;e.preventDefault();if(!msel.has(insts[t])&&t!==sel){pick(t,false);refreshUI();}shiftDb(e.deltaY<0?.5:-.5);},{passive:false});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){showLv(0);POP=false;return;}if(TAB==='phase'||sel<0||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowUp'||e.key==='+'||e.key==='='){e.preventDefault();shiftDb(.5);}else if(e.key==='ArrowDown'||e.key==='-'){e.preventDefault();shiftDb(-.5);}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){showLv(0);POP=false;return;}if(TAB!=='mix'||sel<0||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowUp'||e.key==='+'||e.key==='='){e.preventDefault();shiftDb(.5);}else if(e.key==='ArrowDown'||e.key==='-'){e.preventDefault();shiftDb(-.5);}});
 
 /* ---------- góc nhìn từ trên xuống ---------- */
 const zToDb=(i,z)=>DBMIN+clamp(1-(z-RV(i)*.12)/.88,0,1)*-DBMIN;
@@ -679,8 +788,8 @@ function pairTips(x,lo,hi,low){const A=x.A,B=x.B,cA=coreOf(A),cB=coreOf(B),pA=pr
   if(low&&coreOf(dw).some(c=>c[0]<200))next.push(`Cho ${dk.name} nhường chỗ cho ${dw.name} khi ${dw.name} vang lên (sidechain)`);if(low&&!MONO&&Math.abs(x.ea.pan-x.eb.pan)>.2)next.push('Bật Mono Bass');
   if(x.pO>.6&&!low)next.push(`Pan ${less.name} lệch sang một bên, giữ ${more.name} ở vị trí cũ`);if(x.dd<.2)next.push(`Thêm reverb cho ${less.name} để đẩy nó ra xa hơn`);
   return {vol,eq,next};}
-const GT={ballad:[45,'Ballad'],pop:[50,'Pop'],poprock:[60,'Pop rock'],rnb:[45,'R&B'],hiphop:[45,'Hip hop'],trap:[55,'Rap / Trap'],jazz:[70,'Jazz'],edm:[45,'EDM']};
-function showTier(sc){const el=$('#tier');if(sc==null){el.textContent='';el.style.display='none';return;}el.style.display='';const g=GT[$('#scoreGenre').value];let t,col;
+const GVT={ballad:[45,'Ballad'],pop:[50,'Pop'],poprock:[60,'Pop rock'],rnb:[45,'R&B'],hiphop:[45,'Hip hop'],trap:[55,'Rap / Trap'],jazz:[70,'Jazz'],edm:[45,'EDM']};
+function showTier(sc){const el=$('#tier');if(sc==null){el.textContent='';el.style.display='none';return;}el.style.display='';const g=GVT[$('#scoreGenre').value];let t,col;
   if(g){const m=g[0];if(sc>=m+15){t='Rất gọn so với '+g[1];col='#5ee6c5';}else if(sc>=m){t='Ổn với '+g[1];col='#a3e635';}else if(sc>=m-15){t='Hơi dày so với '+g[1];col='#feca57';}else{t='Có vấn đề so với '+g[1];col='#ff6b6b';}}
   else if(sc>=75){t='Rất gọn';col='#5ee6c5';}else if(sc>=50){t='Ổn';col='#a3e635';}else if(sc>=30){t='Hơi dày';col='#feca57';}else{t='Rối';col='#ff6b6b';}
   el.textContent=t;el.style.background=col;}
@@ -777,7 +886,7 @@ function addInst(o){POP=false;const i=mk({...o,name:uniq(o.name),revOn:false});i
 $$('#lib .chip').forEach(ch=>ch.onclick=()=>addInst(LIB[+ch.dataset.k]));
 function markPreset(k){$$('#pDrill [data-p],#pSongs [data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===k));if(!k)$('#presetNote').innerHTML='';}
 const REF={ballad:['Someone Like You','Adele','https://www.youtube.com/results?search_query=Adele+Someone+Like+You'],pop:['Blinding Lights','The Weeknd','https://www.youtube.com/results?search_query=The+Weeknd+Blinding+Lights'],poprock:["Livin' on a Prayer",'Bon Jovi','https://www.youtube.com/results?search_query=Bon+Jovi+Livin%27+on+a+Prayer'],rnb:['Crazy in Love','Beyoncé','https://www.youtube.com/results?search_query=Beyonc%C3%A9+Crazy+in+Love'],hiphop:['Still D.R.E.','Dr. Dre ft. Snoop Dogg','https://www.youtube.com/results?search_query=Dr.+Dre+ft.+Snoop+Dogg+Still+D.R.E.'],trap:['Bodak Yellow','Cardi B','https://www.youtube.com/results?search_query=Cardi+B+Bodak+Yellow'],jazz:['Take Five','The Dave Brubeck Quartet','https://www.youtube.com/results?search_query=The+Dave+Brubeck+Quartet+Take+Five'],edm:['Levels','Avicii','https://www.youtube.com/results?search_query=Avicii+Levels']};
-const load=k=>{POP=false;if(GT[k])$('#scoreGenre').value=k;insts=PRESETS[k].map(o=>mk(o));GID=0;if(k==='badguy')insts.find(i=>i.name==='Vocal chính').revOn=false;
+const load=k=>{POP=false;if(GVT[k])$('#scoreGenre').value=k;insts=PRESETS[k].map(o=>mk(o));GID=0;if(k==='badguy')insts.find(i=>i.name==='Vocal chính').revOn=false;
   const lv=LEVELS[k];if(lv)insts.forEach(i=>{if(lv[i.name]){i.db=dbFor(i,lv[i.name]);i.role=lv[i.name];}});
   const dk=DUCKS[k];if(dk)insts.forEach(i=>{const d=dk[i.name];if(d){const t=insts.find(m=>m.name===d[0]);if(t){i.duckTo=t.id;i.duckAmt=d[1];}}});
   const v=insts.findIndex(i=>/vocal/i.test(i.name));sel=v>=0?v:0;msel=new Set([insts[sel]]);showLv(0);
@@ -797,7 +906,7 @@ const ACC='#5ee6c5',ORG='#ff9f43',TAU=Math.PI*2;
 let TAB='mix';
 const PH={th:0,paused:REDUCE,last:performance.now(),drag:null,rot:null,yaw:-.75,pitch:.35,ty:-.75,tp:.35,deg:0,f:500};
 const VIEWS=[[-.75,.35],[0,0],[-Math.PI/2,0]];
-function setTab(t){TAB=t;document.body.classList.toggle('tab-phase',t==='phase');$$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));if(t!=='phase')phStop();if(t==='mix')showLv(0);}
+function setTab(t){TAB=t;if(t!=='drums'){try{if(GVON)gvStop();}catch(e){}}if(t==='drums'&&typeof ensureS==='function')ensureS();document.body.classList.toggle('tab-phase',t==='phase');document.body.classList.toggle('tab-drums',t==='drums');$$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));if(t!=='phase')phStop();if(t==='mix')showLv(0);}
 $$('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
 const dot=(c,x,y,r,col)=>{c.fillStyle=col||'#fff';c.beginPath();c.arc(x,y,r,0,TAU);c.fill();};
 
@@ -919,7 +1028,323 @@ if(location.hash==='#phase')setTab('phase');
   bar.addEventListener('pointerdown',e=>{y0=e.clientY;});
   bar.addEventListener('pointerup',e=>{if(y0==null)return;const dy=e.clientY-y0;y0=null;if(dy<-25)setS(null,true);else if(dy>25)setS(null,false);});
   OPEN_SHEET=setS;setS('add',false);}
-function loop(){if(!$('main').offsetParent&&getComputedStyle($('main')).display==='none'){requestAnimationFrame(loop);return;}try{if(TAB==='phase')drawPhase(performance.now());else{PH.last=performance.now();drawSpace();drawTop();}}catch(err){console.error(err);}requestAnimationFrame(loop);}
+/* ================= TAB BỘ TRỐNG ================= */
+/* âm thanh tổng hợp bằng Web Audio, không cần file mẫu */
+let DAC=null,DBUS=null,DNOISE=null,DOUT=null;
+function dac(){if(!DAC){DAC=new (window.AudioContext||window.webkitAudioContext)();const comp=DAC.createDynamicsCompressor();DOUT=DAC.createGain();DOUT.gain.value=.8;DOUT.connect(comp).connect(DAC.destination);}if(DAC.state==='suspended')DAC.resume();return DAC;}
+const dout=()=>DBUS||DOUT;
+function dnoise(){if(DNOISE)return DNOISE;const c=dac(),n=c.sampleRate*2,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return DNOISE=b;}
+function denv(g,t,peak,dec){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(peak,.0002),t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.002+dec);}
+function dN(t,dec,o){const c=dac(),s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=dnoise();f.type=o.type||'highpass';f.frequency.value=o.f||1000;f.Q.value=o.q||.7;denv(g,t,o.peak,dec);s.connect(f).connect(g).connect(dout());s.start(t,Math.random()*1.5);s.stop(t+dec+.05);}
+function dT(t,f0,f1,dec,o){const c=dac(),s=c.createOscillator(),g=c.createGain();s.type=o.type||'sine';s.frequency.setValueAtTime(f0,t);s.frequency.exponentialRampToValueAtTime(f1,t+(o.sw||.08));denv(g,t,o.peak,dec);s.connect(g).connect(dout());s.start(t);s.stop(t+dec+.05);}
+function dM(t,dec,o){const c=dac(),f=c.createBiquadFilter(),g=c.createGain(),pre=c.createGain();pre.gain.value=.12;f.type='highpass';f.frequency.value=o.hp||7000;denv(g,t,o.peak,dec);
+  [2,3,4.16,5.43,6.79,8.21].forEach(r=>{const s=c.createOscillator();s.type='square';s.frequency.value=(o.base||40)*r;s.connect(pre);s.start(t);s.stop(t+dec+.05);});pre.connect(f).connect(g).connect(dout());}
+const S={
+ kick:(t,v=1,o={})=>{dT(t,150,45,o.dec||.45,{peak:.95*v*(o.body??1),sw:.09});dN(t,.025,{f:2500,peak:.3*v*(o.click??1)});dT(t,2600,1800,.015,{type:'triangle',peak:.18*v*(o.click??1),sw:.01});},
+ snare:(t,v=1,o={})=>{dT(t,250,185,.12*(o.len||1),{type:'triangle',peak:.55*v*(o.body??1)});dN(t,.2*(o.len||1),{f:o.hp||1800,peak:.5*v*(o.wires??1)});dN(t,.06,{type:'bandpass',f:3500,q:1,peak:.3*v});},
+ rim:t=>{S.snare(t,1.25,{len:1.1});dT(t,950,850,.05,{type:'square',peak:.12});dN(t,.04,{type:'bandpass',f:2600,q:3,peak:.4});},
+ xstick:t=>{dN(t,.05,{type:'bandpass',f:1700,q:6,peak:1});dT(t,540,480,.05,{type:'triangle',peak:.45,sw:.02});},
+ hat:(t,dec,o={})=>{dM(t,dec,{hp:o.hp||7000,peak:(o.peak||.5),base:40});},
+ pedal:t=>{dM(t,.04,{hp:2500,peak:.35,base:40});dN(t,.03,{type:'bandpass',f:900,q:2,peak:.15});},
+ tom:(t,f,v=1)=>{dT(t,f*1.7,f,.55,{peak:.85*v,sw:.16});dN(t,.04,{type:'bandpass',f:1500,q:1,peak:.18*v});},
+ crash:(t,dec=1.8)=>{dM(t,dec,{hp:5000,peak:.45,base:47});dN(t,dec*.9,{f:6000,peak:.25});},
+ ride:t=>{dM(t,1.2,{hp:4500,peak:.22,base:52});dT(t,3300,3250,.7,{peak:.05});dN(t,.06,{type:'bandpass',f:5200,q:2,peak:.25});},
+ bell:t=>{[[780,.32,1.3],[1180,.2,1],[2350,.1,.6],[3900,.05,.4]].forEach(([f,p,d])=>dT(t,f,f*.995,d,{peak:p}));dM(t,.5,{hp:6000,peak:.1,base:60});}};
+let DROOM=null;
+function roomBus(){const c=dac();if(DROOM)return DROOM;const n=c.sampleRate*2.2,ir=c.createBuffer(2,n,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);}
+  const cv=c.createConvolver();cv.buffer=ir;const dry=c.createGain();dry.gain.value=.35;const wet=c.createGain();wet.gain.value=.9;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5000;
+  const inp=c.createGain();inp.connect(dry).connect(DOUT);inp.connect(cv).connect(wet).connect(lp).connect(DOUT);return DROOM=inp;}
+function ohBus(){const c=dac(),hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=180;hp.connect(DOUT);return hp;}
+function groove(t,bus){DBUS=bus||null;for(let i=0;i<8;i++){const x=t+i*.24;S.hat(x,.05,{peak:i%2?.3:.45});if(i===0||i===5)S.kick(x);if(i===2||i===6)S.snare(x);}S.crash(t,1.6);DBUS=null;}
+const now=()=>dac().currentTime+.03;
+
+/* nội dung: thành phần, mic, kỹ thuật đánh */
+const DK={
+ kick:{t:'Kick / Bass Drum',vi:'trống bass, trống cái',en:'Bass drum / Kick drum',col:'#ff5d5d',play:t=>S.kick(t),
+  what:'Trống to nhất, đặt nằm dưới đất, đánh bằng <b>pedal chân</b>. Giữ nhịp phách mạnh, là “trái tim” của phần trầm.',
+  freq:'Lực đập (thump) 50–100 Hz · tiếng beater (click) 2–5 kHz',
+  rec:'Thường dùng mic dynamic màng lớn (VD: Shure Beta 52, AKG D112). <b>Kick In</b>: đặt mic trong lỗ trống, gần chỗ beater đập để lấy tiếng click rõ. <b>Kick Out</b>: đặt trước mặt trống ngoài 10–30 cm để lấy phần trầm tròn, vang.',
+  mics:['kickIn','kickOut'],
+  tech:[['Đánh mở','Beater đập rồi bật ra, mặt trống rung tự do: tiếng tròn, vang hơn.',t=>S.kick(t)],
+        ['Đánh dí (bury)','Đạp xong giữ beater ép vào mặt trống: tiếng ngắn, khô, chặt.',t=>S.kick(t,1,{dec:.16})],
+        ['Double bass','Hai pedal (hoặc pedal đôi) đạp xen kẽ thật nhanh, hay gặp trong metal.',t=>{for(let i=0;i<8;i++)S.kick(t+i*.09,.8,{dec:.18});}]]},
+ snare:{t:'Snare Drum',vi:'trống lẫy, trống dây',en:'Snare drum',col:'#feca57',play:t=>S.snare(t),
+  what:'Trống nằm giữa hai chân trống thủ. Mặt dưới có <b>dây snare</b> (lò xo kim loại) nên tiếng có độ “xè”. Thường đánh ở phách 2 và 4.',
+  freq:'Thân (body) 150–250 Hz · tiếng crack 2–4 kHz · dây snare 5–10 kHz',
+  rec:'<b>Snare Top</b>: mic dynamic (VD: Shure SM57) cách mặt trên 3–5 cm, chĩa vào giữa mặt trống, đặt sao cho hướng mic quay lưng về hi-hat để hạn chế lọt. <b>Snare Bottom</b>: một mic dưới đáy, chĩa lên dây snare để lấy tiếng xè sáng. Mic bottom luôn phải <b>đảo cực (Ø)</b> (xem phần Phase).',
+  mics:['snareTop','snareBot'],
+  tech:[['Đánh mặt','Đánh vào giữa mặt trống: tiếng chuẩn, đủ thân và dây.',t=>S.snare(t)],
+        ['Rim shot','Dùi chạm mặt trống và vành cùng lúc: tiếng to, sắc, “nổ” hơn. Hay dùng trong rock.',t=>S.rim(t)],
+        ['Cross-stick','Còn gọi rim click: đặt dùi nằm ngang trên mặt, gõ đuôi dùi vào vành. Tiếng “cạch” gỗ, nhẹ, hay dùng trong ballad, bossa nova.',t=>S.xstick(t)],
+        ['Ghost note','Nốt đánh rất nhẹ xen giữa các nốt chính, gần như chỉ nghe thấy dây snare. Tạo độ “groove”.',t=>{S.snare(t,1);S.snare(t+.18,.18,{len:.6});S.snare(t+.3,.22,{len:.6});S.snare(t+.48,1);}],
+        ['Flam','Hai tay đánh gần như cùng lúc, tay phụ nhẹ đi trước một chút: tiếng dày, “phạch”.',t=>{S.snare(t,.35,{len:.6});S.snare(t+.03,1);}],
+        ['Roll','Đánh rất nhanh liên tục (buzz roll, press roll) tạo tiếng rền, thường dồn trước điệp khúc.',t=>{for(let i=0;i<26;i++)S.snare(t+i*.028,.25+.6*i/26,{len:.5});}]]},
+ hihat:{t:'Hi-Hat',vi:'cặp lá chũm chọe',en:'Hi-hat',col:'#b8c2d1',play:t=>S.hat(t,.05),
+  what:'Hai lá cymbal úp vào nhau trên một chân, <b>chân trái</b> đạp pedal để đóng/mở. Giữ nhịp đều (móc 8, móc 16).',
+  freq:'Độ sáng 6–16 kHz · thân 300–500 Hz',
+  rec:'Mic condenser màng nhỏ (mic “bút chì”) đặt 10–15 cm phía trên lá trên, chĩa ra xa snare. Tránh đặt ngay mép lá vì luồng gió khi đóng/mở sẽ gây tiếng phụt.',
+  mics:['hhMic'],
+  tech:[['Closed','Lá đóng chặt: tiếng “tách” ngắn, gọn.',t=>{for(let i=0;i<4;i++)S.hat(t+i*.2,.05);}],
+        ['Open','Hé chân cho hai lá rời nhau rồi đánh: tiếng “xèèè” ngân dài.',t=>S.hat(t,.7,{hp:6000})],
+        ['Half-open','Hé nhẹ: hai lá chạm lỏng, tiếng “xì” rè, dày hơn closed.',t=>{for(let i=0;i<3;i++)S.hat(t+i*.25,.22,{hp:5000,peak:.45});}],
+        ['Open → close','Đánh mở rồi đạp đóng lại đúng phách: “xèèè–chách”.',t=>{S.hat(t,.4,{hp:6000});S.pedal(t+.4);}],
+        ['Pedal (foot chick)','Chỉ đạp chân cho hai lá đập vào nhau, không dùng dùi: tiếng “chách” nhỏ.',t=>{S.pedal(t);S.pedal(t+.4);}]]},
+ tom1:{t:'High Tom',vi:'tom cao, rack tom',en:'High tom / Rack tom',col:'#fa8231',play:t=>S.tom(t,210),
+  what:'Trống nhỏ gắn trên bass drum, tiếng cao nhất trong các tom. Dùng cho đoạn dồn (fill).',
+  freq:'Thân 200–400 Hz · attack 3–5 kHz',
+  rec:'Mic dynamic (VD: Sennheiser MD 421, SM57) hoặc mic kẹp vành, cách mặt 3–5 cm, chĩa vào khoảng giữa mặt trống từ mép.',mics:['tomMic'],
+  tech:[['Đánh mặt','Tiếng tom có cao độ rõ, ngân ngắn.',t=>S.tom(t,210)],
+        ['Fill (dồn tom)','Dồn từ High Tom xuống Floor Tom, hay dùng để chuyển đoạn.',t=>{[210,210,150,150,95,95].forEach((f,i)=>S.tom(t+i*.13,f));S.crash(t+.8);S.kick(t+.8);}]]},
+ tom2:{t:'Mid Tom',vi:'tom giữa, rack tom',en:'Mid tom / Rack tom',col:'#fa8231',play:t=>S.tom(t,150),
+  what:'Trống gắn trên bass drum, to hơn và trầm hơn High Tom.',freq:'Thân 150–300 Hz · attack 3–5 kHz',
+  rec:'Giống High Tom: mic dynamic hoặc mic kẹp vành, cách mặt 3–5 cm.',mics:['tomMic'],
+  tech:[['Đánh mặt','Tiếng tom trầm hơn High Tom.',t=>S.tom(t,150)]]},
+ floor:{t:'Floor Tom',vi:'tom sàn',en:'Floor tom',col:'#fa8231',play:t=>S.tom(t,95),
+  what:'Tom lớn nhất, đứng trên ba chân dưới sàn, bên tay phải trống thủ. Tiếng trầm, dày.',
+  freq:'Thân 80–150 Hz · attack 3–5 kHz',
+  rec:'Mic dynamic cách mặt 3–5 cm. Vì nhiều trầm nên khi mix hay cắt bớt phần lọt của kick và cymbal.',mics:['tomMic'],
+  tech:[['Đánh mặt','Tiếng trầm, ngân dài nhất trong các tom.',t=>S.tom(t,95)]]},
+ crash:{t:'Crash Cymbal',vi:'lá chũm chọe tạo điểm nhấn',en:'Crash cymbal',col:'#d4a64a',play:t=>S.crash(t),
+  what:'Lá cymbal mỏng, đánh để <b>nhấn</b> đầu câu, đầu điệp khúc. Tiếng bùng lên rồi ngân dài.',
+  freq:'Độ sáng 3–12 kHz · ngân dài',
+  rec:'Thường không có mic riêng, thu bằng cặp <b>overhead</b>.',mics:['overhead'],
+  tech:[['Crash','Đánh vào cạnh lá: tiếng bùng, ngân dài.',t=>{S.crash(t);S.kick(t);}],
+        ['Choke','Đánh xong lấy tay bóp lá để tắt tiếng ngay: điểm nhấn gọn, dứt khoát.',t=>{S.crash(t,.22);S.kick(t);}]]},
+ ride:{t:'Ride Cymbal',vi:'lá chũm chọe giữ nhịp',en:'Ride cymbal',col:'#d4a64a',play:t=>S.ride(t),
+  what:'Lá cymbal to và dày, đánh đều để <b>giữ nhịp</b> thay cho hi-hat (hay gặp ở điệp khúc, jazz).',
+  freq:'Tiếng “ping” 3–6 kHz · bell 700 Hz–4 kHz',
+  rec:'Chủ yếu thu bằng overhead. Nếu cần rõ hơn, đặt thêm một mic condenser cách lá 15–25 cm.',mics:['overhead'],
+  tech:[['Bow (thân lá)','Đánh vào phần giữa thân lá: tiếng “ting” rõ, ít ồn.',t=>{for(let i=0;i<4;i++)S.ride(t+i*.25);}],
+        ['Bell (chuông)','Đánh vào núm giữa: tiếng “keng” sáng, xuyên qua bản mix.',t=>{S.bell(t);S.bell(t+.5);}],
+        ['Crash ride','Đánh vào cạnh lá ride: tiếng ồ ạt như crash nhưng dày hơn.',t=>S.crash(t,2.2)]]},
+ throne:{t:'Throne',vi:'ghế trống',en:'Drum throne',col:'#5a6272',
+  what:'Ghế ngồi của trống thủ. Không phát ra âm thanh, nhưng là “gốc nhìn” của cả bộ trống: chân phải đạp pedal bass drum, chân trái đạp pedal hi-hat.',
+  rec:'Không cần thu. Lưu ý ghế cũ hay kêu cót két, dễ lọt vào mic overhead và room.'},
+ /* mic */
+ kickIn:{mic:1,t:'Mic Kick In',en:'Kick In',col:'#ff5d5d',play:t=>S.kick(t,1,{click:2.2,body:.45,dec:.25}),
+  what:'Mic đặt <b>bên trong</b> trống kick, qua lỗ ở mặt trước.',
+  use:'Lấy tiếng beater (click) và độ chắc, giúp kick nghe rõ cả trên loa nhỏ.',
+  setup:'Mic dynamic màng lớn, đặt cách chỗ beater đập 5–15 cm. Càng gần càng nhiều click, lùi ra xa thì thêm thân trống.',phase:'kick'},
+ kickOut:{mic:1,t:'Mic Kick Out',en:'Kick Out',col:'#ff5d5d',play:t=>S.kick(t,1,{click:.25,body:1.3,dec:.7}),
+  what:'Mic đặt <b>bên ngoài</b>, trước mặt trống phía khán giả.',
+  use:'Lấy phần trầm tròn, vang của cả thân trống. Trộn cùng Kick In để có cả click lẫn lực.',
+  setup:'Đặt cách mặt trước 10–30 cm, ngang tâm trống. Có thể dùng mic condenser màng lớn hoặc dynamic màng lớn.',phase:'kick'},
+ snareTop:{mic:1,t:'Mic Snare Top',en:'Snare Top',col:'#feca57',play:t=>S.snare(t,1,{body:1.3,wires:.6}),
+  what:'Mic chính của snare, đặt phía trên mặt đánh.',
+  use:'Lấy thân trống và tiếng crack, là phần chính của tiếng snare.',
+  setup:'Dynamic (SM57) cách mặt 3–5 cm, nghiêng khoảng 45° chĩa vào giữa mặt trống, quay lưng về hi-hat.',phase:'snare'},
+ snareBot:{mic:1,t:'Mic Snare Bottom',en:'Snare Bottom',col:'#feca57',play:t=>S.snare(t,1,{body:.25,wires:1.7,hp:3500}),
+  what:'Mic đặt dưới đáy snare, chĩa lên dây snare.',
+  use:'Thêm độ xè sáng của dây snare, trộn nhỏ cùng Snare Top.',
+  setup:'Cách mặt dưới 5–10 cm, chĩa lên dây. Luôn <b>đảo cực (Ø)</b> mic này khi mix.',phase:'snare'},
+ hhMic:{mic:1,t:'Mic Hi-Hat',en:'Hi-hat mic',col:'#b8c2d1',play:t=>{for(let i=0;i<4;i++)S.hat(t+i*.2,.05);},
+  what:'Mic riêng cho hi-hat.',use:'Giúp chỉnh độ rõ của hi-hat độc lập với overhead.',
+  setup:'Condenser màng nhỏ, cách lá trên 10–15 cm, chĩa ra xa snare, không đặt sát mép lá.'},
+ tomMic:{mic:1,t:'Mic Tom',en:'Tom mics',col:'#fa8231',play:t=>[210,150,95].forEach((f,i)=>S.tom(t+i*.2,f)),
+  what:'Mỗi tom một mic.',use:'Cho tiếng tom rõ, đủ thân khi dồn fill.',
+  setup:'Dynamic hoặc mic kẹp vành, cách mặt 3–5 cm, chĩa vào giữa mặt từ mép. Khi mix hay dùng gate hoặc cắt bớt đoạn không có tom.'},
+ overhead:{mic:1,t:'Mic Overhead',vi:'mic treo trên đầu',en:'Overheads (OH)',col:'#d1d8e0',play:t=>groove(t,ohBus()),
+  what:'Một cặp mic treo <b>phía trên</b> bộ trống. Tên gọi “overhead” nghĩa là “trên đầu”.',
+  use:'Thu <b>toàn bộ</b> bộ trống như tai người nghe, đặc biệt là cymbal (crash, ride, hi-hat) và tạo hình ảnh stereo trái phải. Nhiều bản mix lấy overhead làm nền, close mic chỉ bổ sung.',
+  setup:'Thường dùng cặp condenser. Ba cách phổ biến: <b>Spaced pair (A-B)</b> hai mic cách nhau khoảng 1 m, cao 1–1,5 m trên trống; <b>XY</b> hai mic chụm đầu, lệch nhau 90° ngay trên đầu trống thủ (ít lo lệch pha); <b>Glyn Johns</b> một mic trên snare, một mic cạnh tom sàn. Quan trọng: hai mic nên <b>cách snare bằng nhau</b> để snare nằm giữa và không lệch pha.'},
+ room:{mic:1,t:'Mic Room',vi:'mic phòng',en:'Room mics',col:'#d1d8e0',play:t=>groove(t,roomBus()),
+  what:'Mic đặt <b>xa</b> bộ trống để thu tiếng vang của căn phòng.',
+  use:'Tạo độ lớn, độ “thật” và không gian. Hay nén thật mạnh (smash) rồi trộn nhỏ vào để trống nghe dày, sống động.',
+  setup:'Đặt cách bộ trống 2–4 m, thường là một cặp hai bên, cao ngang ngực hoặc thấp gần sàn. Phòng càng đẹp, room càng có ích. Mỗi mét xa thêm trễ khoảng 3 ms so với close mic, nên room thường nghe như tiếng vang chứ không dùng để lấy tiếng chính.'}};
+const PARTS=['kick','snare','hihat','tom1','tom2','floor','crash','ride'],MICS=['kickIn','kickOut','snareTop','snareBot','hhMic','tomMic','overhead','room'];
+const PHX={
+ snare:{deg:180,f:500,h:'Snare Top và Snare Bottom: ngược cực',
+  txt:'Hai mic nhìn mặt trống từ <b>hai phía ngược nhau</b>. Khi dùi đánh, mặt trống lõm xuống: đi <b>ra xa</b> mic top nhưng lại <b>tiến về</b> mic bottom. Hai tín hiệu ngược chiều nhau gần như 180° ở mọi tần số, cộng lại sẽ mất thân snare. Cách xử lý: bấm <b>đảo cực (Ø)</b> ở mic bottom.'},
+ kick:{deg:180,f:500,h:'Kick In và Kick Out: lệch thời gian',
+  txt:'Hai mic cách nhau khoảng 34 cm nên tiếng tới Kick Out <b>trễ khoảng 1 ms</b>. Ở 500 Hz, 1 ms đúng bằng nửa chu kỳ (180°) nên dải này bị triệt tiêu, kick nghe rỗng; các tần số khác lệch góc khác (comb filter). Cách xử lý: dời track Kick Out sớm lên cho khớp thời gian (time align), hoặc thử đảo cực rồi chọn bản nghe tròn và đầy nhất.'}};
+/* ---------- âm trống thu thật: DRSKit (DrumGizmo), CC BY 4.0 ---------- */
+const SKEYS={kick_open:['in','out'],kick_bury:['in','out'],sn_hit:['top','bot'],sn_mid:['top','bot'],sn_ghost:['top','bot'],sn_xstick:['top','bot'],
+ hh_closed:['cl'],hh_semi:['cl'],hh_open:['cl'],hh_foot:['cl'],tom1:['cl'],tom2:['cl'],tom3:['cl'],crash:[],ride_bow:['cl'],ride_bell:['cl'],ride_crash:['cl']};
+const BUF={};let SOK=null,SLOAD=null;
+function ensureS(){if(SLOAD)return SLOAD;const c=dac(),st=$('#dkStatus');if(st){st.hidden=false;st.textContent='Đang tải âm thanh…';}
+  const names=Object.entries(SKEYS).flatMap(([k,m])=>[...m,'oh','room'].map(x=>k+'_'+x));
+  SLOAD=Promise.all(names.map(n=>fetch('sounds/'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(b=>new Promise((ok,no)=>c.decodeAudioData(b,ok,no))).then(d=>{BUF[n]=d;})))
+    .then(()=>{SOK=true;if(st)st.hidden=true;return true;}).catch(()=>{SOK=false;if(st)st.textContent='Không tải được âm thu thật, đang dùng âm tổng hợp.';return false;});
+  return SLOAD;}
+const FAMOF=k=>k.startsWith('kick')?'kick':k.startsWith('sn_')?'snare':k.startsWith('hh_')?'hh':k.startsWith('ride')?'ride':k;
+const PARTOF={kick:'kick',snare:'snare',hh:'hihat',tom1:'tom1',tom2:'tom2',tom3:'floor',crash:'crash',ride:'ride'};
+const MSEL={snare:'kit',kick:'kit'};
+function voices(k,view){const f=FAMOF(k),m=SKEYS[k];
+  const V={kit:[],top:[['top',1]],bot:[['bot',1]],tb:[['top',1],['bot',1]],tbx:[['top',1],['bot',-1]],in:[['in',1]],out:[['out',1]],io:[['in',1],['out',1]],iox:[['in',1],['out',-1]],cl:[['cl',1]],oh:[['oh',1]],room:[['room',1]]};
+  let v=V[view];if(!v||v.some(([s])=>s!=='oh'&&s!=='room'&&!m.includes(s)))view='kit';
+  if(view==='kit'){v=[['oh',1],['room',.45]];if(f==='snare')v.push(['top',1],['bot',-.55]);else if(f==='kick')v.push(['in',.9],['out',-.8]);else if(m.includes('cl'))v.push(['cl',.7]);}else v=V[view];return v;}
+function H(k,t,g=1,view='kit',o={}){const c=dac();
+  voices(k,view).forEach(([s,a])=>{const b=BUF[k+'_'+s];if(!b)return;const src=c.createBufferSource(),gn=c.createGain();src.buffer=b;gn.gain.value=g*a;src.connect(gn).connect(DOUT);src.start(t);
+    if(o.dur){gn.gain.setValueAtTime(g*a,t+o.dur);gn.gain.linearRampToValueAtTime(0,t+o.dur+.06);src.stop(t+o.dur+.1);}});
+  const pid=PARTOF[FAMOF(k)];setTimeout(()=>hitAnim(pid,k),Math.max(0,(t-c.currentTime)*1000));}
+function grooveS(t,view){for(let i=0;i<8;i++){const x=t+i*.24;H('hh_closed',x,i%2?.55:.85,view);if(i===0||i===5)H('kick_open',x,1,view);if(i===2||i===6)H('sn_hit',x,1,view);}H('crash',t,.9,view);}
+const vS=()=>MSEL.snare,vK=()=>MSEL.kick;
+const REAL={
+ kick:{play:t=>H('kick_open',t,1,vK()),tech:[t=>H('kick_open',t,1,vK()),t=>H('kick_bury',t,1,vK()),t=>{for(let i=0;i<8;i++)H('kick_open',t+i*.09,i%2?.75:.9,vK(),{dur:.16});}]},
+ snare:{play:t=>H('sn_hit',t,1,vS()),tech:[t=>H('sn_hit',t,1,vS()),t=>{H('sn_hit',t,1,vS());H('sn_xstick',t,.9,vS());},t=>H('sn_xstick',t,1.3,vS()),
+   t=>{H('sn_hit',t,1,vS());H('sn_ghost',t+.18,1,vS());H('sn_ghost',t+.3,1,vS());H('sn_hit',t+.48,1,vS());},t=>{H('sn_ghost',t,1.2,vS());H('sn_hit',t+.03,1,vS());},
+   t=>{for(let i=0;i<26;i++)H(i%2?'sn_ghost':'sn_mid',t+i*.03,.4+.6*i/26,vS(),{dur:.12});}]},
+ hihat:{play:t=>H('hh_closed',t),tech:[t=>{for(let i=0;i<4;i++)H('hh_closed',t+i*.2);},t=>H('hh_open',t),t=>{for(let i=0;i<3;i++)H('hh_semi',t+i*.25,1,'kit',{dur:.3});},
+   t=>{H('hh_open',t,1,'kit',{dur:.38});H('hh_foot',t+.4);},t=>{H('hh_foot',t);H('hh_foot',t+.4);}]},
+ tom1:{play:t=>H('tom1',t),tech:[t=>H('tom1',t),t=>{['tom1','tom1','tom2','tom2','tom3','tom3'].forEach((k,i)=>H(k,t+i*.13,.9));H('crash',t+.8);H('kick_open',t+.8);}]},
+ tom2:{play:t=>H('tom2',t),tech:[t=>H('tom2',t)]},floor:{play:t=>H('tom3',t),tech:[t=>H('tom3',t)]},
+ crash:{play:t=>H('crash',t),tech:[t=>{H('crash',t);H('kick_open',t,.8);},t=>{H('crash',t,1,'kit',{dur:.22});H('kick_open',t,.8);}]},
+ ride:{play:t=>H('ride_bow',t),tech:[t=>{for(let i=0;i<4;i++)H('ride_bow',t+i*.25,.9);},t=>{H('ride_bell',t);H('ride_bell',t+.5);},t=>H('ride_crash',t)]},
+ kickIn:{play:t=>H('kick_open',t,1,'in')},kickOut:{play:t=>H('kick_open',t,1,'out')},snareTop:{play:t=>H('sn_hit',t,1,'top')},snareBot:{play:t=>H('sn_hit',t,1,'bot')},
+ hhMic:{play:t=>{for(let i=0;i<4;i++)H('hh_closed',t+i*.2,1,'cl');}},tomMic:{play:t=>['tom1','tom2','tom3'].forEach((k,i)=>H(k,t+i*.3,1,'cl'))},
+ overhead:{play:t=>grooveS(t,'oh')},room:{play:t=>grooveS(t,'room')}};
+/* phát: ưu tiên âm thu thật, không tải được thì dùng âm tổng hợp */
+function sound(id,k){const r=REAL[id],fn=r&&(k<0?r.play:r.tech&&r.tech[k]),d=DK[id];
+  const synth=()=>{(k<0?d.play:d.tech[k][2])(now());hitAnim(id);};
+  if(!fn||SOK===false){synth();return;}
+  if(SOK)fn(now());else ensureS().then(ok=>ok?fn(now()):synth());}
+const MOPT={snare:[['kit','Cả bộ trống'],['top','Top'],['bot','Bottom'],['tb','Top + Bottom'],['tbx','Top + Bottom (Ø)']],
+ kick:[['kit','Cả bộ trống'],['in','In'],['out','Out'],['io','In + Out'],['iox','In + Out (Ø)']]};
+const MNOTE={kit:'Nghe như trong bản mix: close mic, overhead và room cộng lại.',
+ top:'Chỉ mic <b>Top</b>: thân trống và tiếng crack rõ nhất.',bot:'Chỉ mic <b>Bottom</b>: chủ yếu là tiếng xè của dây snare. Mọi kiểu đánh vẫn lọt vào mic này, chỉ khác màu tiếng.',
+ tb:'<b>Top + Bottom, chưa đảo cực</b>: hai mic nhìn trống từ hai phía ngược nhau nên triệt tiêu một phần, thân trống bị hụt, nghe mỏng.',
+ tbx:'<b>Top + Bottom, đã đảo cực (Ø) mic Bottom</b>: hai mic cùng chiều trở lại, thân trống đầy, có thêm độ xè.',
+ in:'Chỉ mic <b>Kick In</b>: tiếng beater (click) rõ, ít vang.',out:'Chỉ mic <b>Kick Out</b>: phần trầm tròn, vang của cả thân trống.',
+ io:'<b>In + Out, chưa xử lý</b>: hai mic lệch cực và lệch thời gian nên một phần dải trầm bị triệt tiêu.',
+ iox:'<b>In + Out, đã đảo cực (Ø) mic Out</b>: dải trầm khớp lại, kick vừa có click vừa có lực. Ngoài đời có thể cần căn thêm thời gian (time align).'};
+/* kỹ thuật thường gặp trong dòng nhạc nào */
+const TGEN={
+ kick:{'Đánh mở':'jazz, ballad, acoustic','Đánh dí (bury)':'pop, rock, funk, hip hop (đa số nhạc hiện đại)','Double bass':'metal, hard rock'},
+ snare:{'Đánh mặt':'mọi dòng nhạc','Rim shot':'rock, pop rock, metal, funk','Cross-stick':'ballad, bossa nova, reggae, country, R&B chậm','Ghost note':'funk, R&B, soul, hip hop, jazz','Flam':'rock, fill trong pop, nhạc diễu hành (marching)','Roll':'rock, pop ballad (dồn trước điệp khúc), nhạc diễu hành, giao hưởng'},
+ hihat:{'Closed':'pop, rock, R&B, hip hop (gần như mọi dòng)','Open':'disco, funk, dance pop, rock','Half-open':'rock, punk, grunge','Open → close':'funk, disco, pop','Pedal (foot chick)':'jazz (đạp ở phách 2 và 4), ballad, fusion'},
+ tom1:{'Đánh mặt':'rock, pop rock, nhạc có tiết tấu tribal','Fill (dồn tom)':'mọi dòng, nhiều nhất là rock, pop rock, ballad'},
+ tom2:{'Đánh mặt':'rock, pop rock, nhạc có tiết tấu tribal'},
+ floor:{'Đánh mặt':'rock, ballad (giữ nhịp trên floor tom), nhạc tribal'},
+ crash:{'Crash':'mọi dòng, nhất là pop, rock, EDM chơi live','Choke':'rock, metal, pop rock (các điểm ngắt, dừng)'},
+ ride:{'Bow (thân lá)':'jazz, rock (điệp khúc), pop rock','Bell (chuông)':'Latin, funk, rock, metal','Crash ride':'rock, punk, grunge'}};
+const techLine=(id,k)=>{const x=DK[id].tech[k],g=(TGEN[id]||{})[x[0]];return `<b>${x[0]}</b>: ${x[1]}`+(g?`<span class="tgen">Hay gặp trong: ${g}</span>`:'');};
+function playTech(id,k){sound(id,k);
+  $$('.tech,.tech2').forEach(b=>b.classList.toggle('on',+b.dataset.k===k&&b.dataset.id===id));
+  const n=$('#techNote');if(n&&DSEL===id)n.innerHTML=techLine(id,k);const m=$('#dpNote');if(m&&$('#dPop').dataset.id===id)m.innerHTML=techLine(id,k);}
+function closePop(){$('#dPop').hidden=true;}
+function openPop(id){const d=DK[id],pop=$('#dPop');if(!d||!d.tech){closePop();return false;}pop.dataset.id=id;
+  pop.innerHTML=`<div class="dpH"><span class="dDot" style="background:${d.col}"></span><b>${d.t}</b><button class="b sm" id="dpPlay">▶ Nghe</button><button class="vpX" id="dPopX" aria-label="Đóng">×</button></div>
+    ${MOPT[id]&&SOK!==false?`<div class="dpL">Nghe qua mic</div><div class="micSeg">${MOPT[id].map(([v,l])=>`<button class="b sm${MSEL[id]===v?' on':''}" data-v="${v}">${l}</button>`).join('')}</div>`:''}
+    <div class="dpL">Kỹ thuật đánh</div><div class="techs">${d.tech.map((x,k)=>`<button class="b sm tech2" data-id="${id}" data-k="${k}">▶ ${x[0]}</button>`).join('')}</div>
+    <div class="dpNote" id="dpNote">Chọn một kỹ thuật để nghe và xem chú thích.</div>`;
+  pop.hidden=false;
+  $('#dPopX').onclick=closePop;$('#dpPlay').onclick=()=>sound(id,-1);
+  $$('#dPop .tech2').forEach(b=>b.onclick=()=>playTech(id,+b.dataset.k));
+  $$('#dPop .micSeg .b').forEach(b=>b.onclick=()=>{MSEL[id]=b.dataset.v;$$('#dPop .micSeg .b').forEach(x=>x.classList.toggle('on',x===b));$('#dpNote').innerHTML=MNOTE[b.dataset.v];sound(id,0);});
+  const w=$('#dkWrap').getBoundingClientRect(),g=$(`#dkSvg .part[data-id="${id}"]`).getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
+  /* đặt ở góc dưới phía đối diện với món vừa bấm để không che bộ trống */
+  const onLeft=(g.left+g.width/2-w.left)<w.width/2;pop.style.left=(onLeft?Math.max(8,w.width-pw-8):8)+'px';pop.style.top='auto';pop.style.bottom='8px';return true;}
+let DSEL=null;
+const dEsc=s=>s;
+function dInfo(id){const box=$('#dInfo');DSEL=id;$$('#dkSvg .part').forEach(g=>g.classList.toggle('sel',g.dataset.id===id));$$('.dkChip').forEach(c=>c.classList.toggle('on',c.dataset.id===id));
+  if(!id){box.innerHTML=`<h2 class="dH">Bộ trống cho người mới học mix</h2>
+    <p>Một bộ trống cơ bản (5 món) gồm <b>Kick / Bass Drum, Snare Drum, High Tom, Mid Tom, Floor Tom</b> và các lá <b>cymbal</b>: Hi-Hat, Crash, Ride. Bấm vào từng phần trên hình để xem tên, nghe thử, cách thu mic và các kiểu đánh.</p>
+    <p>Bấm các nút ở mục <b>Mic</b> bên dưới để xem các mic thường dùng: close mic (đặt gần từng trống), <b>overhead</b> (treo phía trên) và <b>room</b> (đặt xa để thu không gian phòng).</p>
+    <h4>Phase khi thu trống bằng nhiều mic</h4>
+    <p>Cùng một tiếng trống lọt vào nhiều mic ở khoảng cách khác nhau, nên các mic có thể lệch pha và triệt tiêu nhau. Hai trường hợp hay gặp nhất:</p>
+    <div class="btns"><button class="b sm" data-phx="snare">Snare top / bottom →</button><button class="b sm" data-phx="kick">Kick in / out →</button></div>`;bindPhx();return;}
+  const d=DK[id];
+  box.innerHTML=`<div class="dTop"><span class="dDot" style="background:${d.col}"></span><div><h2 class="dH">${d.t}</h2><div class="hint">${d.vi?d.vi+' · ':''}${d.en}</div></div>${d.play?'<button class="b sm" id="dPlay">▶ Nghe</button>':''}</div>
+    <p>${d.what}</p>`+
+    (d.mic?`<h4>Công dụng</h4><p>${d.use}</p><h4>Cách đặt cơ bản</h4><p>${d.setup}</p>`
+      :(d.freq?`<h4>Dải tần chính</h4><p>${d.freq}</p>`:'')+`<h4>Cách thu</h4><p>${d.rec}</p>`+(d.mics?`<div class="btns">${d.mics.map(m=>`<button class="b sm" data-go="${m}">${DK[m].t} →</button>`).join('')}</div>`:'')+
+       (d.tech&&d.tech.length?`<h4>Kỹ thuật đánh</h4><div class="techs">${d.tech.map((x,k)=>`<button class="b sm tech" data-id="${id}" data-k="${k}">▶ ${x[0]}</button>`).join('')}</div><div class="techNote" id="techNote">Bấm từng kiểu để nghe và đọc giải thích.</div>`:''))+
+    (d.phase?`<div class="phx"><h4>Phase</h4><p>${PHX[d.phase].txt}</p><button class="b sm" data-phx="${d.phase}">Xem minh họa trong tab Phase →</button></div>`:'')+
+    `<button class="lnk" id="dBack">← Tổng quan bộ trống</button>`;
+  if(d.play)$('#dPlay').onclick=()=>sound(id,-1);
+  $$('#dInfo .tech').forEach(b=>b.onclick=()=>playTech(id,+b.dataset.k));
+  $$('#dInfo [data-go]').forEach(b=>b.onclick=()=>{dPick(b.dataset.go,false);});
+  $('#dBack').onclick=()=>dInfo(null);bindPhx();}
+function bindPhx(){$$('#dInfo [data-phx]').forEach(b=>b.onclick=()=>goPhase(b.dataset.phx));}
+function goPhase(k){const x=PHX[k];setTab('phase');PH.deg=x.deg;PH.f=x.f;phUpdate();
+  const c=$('#phCtx');c.innerHTML=`<div><b>${x.h}</b><p>${x.txt}</p><span class="hint">Thanh lệch pha bên dưới đã đặt sẵn ${x.deg}° ở ${x.f} Hz. Kéo thử về 0° để nghe khi hai mic khớp pha.</span></div><div class="btns"><button class="b sm" id="phBackDk">← Về Bộ trống</button><button class="vpX" id="phCtxX" aria-label="Đóng">×</button></div>`;
+  c.hidden=false;$('#phase').classList.add('hasCtx');$('#phBackDk').onclick=()=>setTab('drums');$('#phCtxX').onclick=()=>{c.hidden=true;$('#phase').classList.remove('hasCtx');};}
+function hitAnim(id,key){const gs=$$(`#dkSvg .part[data-id="${id}"]:not(.mic)`);if(!gs.length)return;const cym=/hihat|crash|ride/.test(id);
+  gs.forEach(g=>{const t=g.querySelector(':scope > .ph')||g,ref=g.querySelector('.hs')||g,cls=cym?'wob':'hit';t.classList.remove(cls);void t.getBBox();t.classList.add(cls);
+    if(!cym){const b=ref.getBBox(),r=Math.min(b.width,b.height)/2-6,c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',b.x+b.width/2);c.setAttribute('cy',b.y+b.height/2);c.setAttribute('r',Math.max(10,r));c.setAttribute('class','rip');$('#dkFx').appendChild(c);setTimeout(()=>c.remove(),500);}});
+  if(id==='hihat'){const g=gs[0].querySelector(':scope > .ph')||gs[0];const op=key==='hh_open'?900:key==='hh_semi'?300:0;if(op){g.classList.add('hhopen');clearTimeout(g._t);g._t=setTimeout(()=>g.classList.remove('hhopen'),op);}
+    if(key==='hh_foot'){const p=$('#hpedal');p.classList.add('press');setTimeout(()=>p.classList.remove('press'),110);}}
+  if(id==='kick'){const p=$('#kpedal');p.classList.add('press');setTimeout(()=>p.classList.remove('press'),110);}}
+function showTip(id,ev){const tip=$('#dTip'),w=$('#dkWrap').getBoundingClientRect();let x,y;
+  if(ev&&ev.clientX!=null){x=ev.clientX-w.left;y=ev.clientY-w.top;}else{const g=$(`#dkSvg .part[data-id="${id}"]`).getBoundingClientRect();x=g.left+g.width/2-w.left;y=g.top-w.top;}
+  const d=DK[id];tip.innerHTML=`<b>${d.t}</b>${d.vi?' · '+d.vi:''}`;tip.hidden=false;const tw=tip.offsetWidth/2+4;tip.style.left=clamp(x,tw,Math.max(tw,w.width-tw))+'px';tip.style.top=Math.max(26,y-14)+'px';
+  clearTimeout(showTip.h);showTip.h=setTimeout(()=>tip.hidden=true,1800);}
+function dPick(id,snd,ev){dInfo(id);if(!openPop(id))showTip(id,ev);else $('#dTip').hidden=true;if(snd&&DK[id].play)sound(id,-1);}
+function dkToggle(){$('#drums').classList.toggle('showLabs',$('#dkLabs').checked);}
+$('#dkSvg').addEventListener('click',closePop);document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop();});
+$('#dkLabs').onchange=dkToggle;dkToggle();
+$$('#dkSvg .part').forEach(g=>{g.addEventListener('click',e=>{e.stopPropagation();dPick(g.dataset.id,true,e);});g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();dPick(g.dataset.id,true);}});});
+$('#dkPartChips').innerHTML=PARTS.map(id=>`<button class="chip dkChip" data-id="${id}"><span class="dot" style="background:${DK[id].col}"></span>${DK[id].t}</button>`).join('');
+$('#dkMicChips').innerHTML=MICS.map(id=>`<button class="chip dkChip" data-id="${id}">${DK[id].t.replace('Mic ','')}</button>`).join('');
+$$('.dkChip').forEach(c=>c.onclick=()=>{dPick(c.dataset.id,true);});
+dInfo(null);
+
+
+/* ---------- nhịp mẫu theo dòng nhạc (dựng từ chính sample DRSKit) ---------- */
+// ký hiệu: X mạnh, x vừa, g ghost, o hi-hat mở, r cuộn (2 tiếng/ô), . nghỉ
+const GV={
+ ballad:{t:'Ballad',bpm:70,n:16,sw:0,p:{kick:'X.......x.x.....',xs:'....x.......x...',hh:'x.x.x.x.x.x.x.x.'},
+  note:'Ballad: chậm, nhẹ. Kick ở phách 1 và 3, snare thường đánh <b>cross-stick</b> (gõ vành) ở phách 2 và 4, hi-hat đều nốt móc đơn.'},
+ pop:{t:'Pop',bpm:100,n:16,sw:0,p:{kick:'X.....x.X.......',sn:'....X.......X...',hh:'x.x.x.x.x.x.x.o.'},
+  note:'Pop: nhịp “back beat” chuẩn. Snare chắc ở phách 2 và 4, kick có thêm nốt lệch trước phách 3, hi-hat mở ở cuối ô nhịp để dẫn vòng.'},
+ poprock:{t:'Pop rock',bpm:120,n:16,sw:0,crash:1,p:{kick:'X.....X.X.....x.',sn:'....X.......X...',hs:'x.x.x.x.x.x.x.x.'},
+  note:'Pop rock: đánh mạnh hơn, hi-hat <b>hé mở</b> (semi-open) cho tiếng “xèo” dày, crash mở đầu vòng, kick dồn nhiều hơn.'},
+ rnb:{t:'R&B',bpm:72,n:16,sw:.6,p:{kick:'X......x..x.....',sn:'....X..g.g..X..g',hh:'xxxxxxxxxxxxxxxx'},
+  note:'R&B: chậm, có <b>swing</b> (nốt lẻ trễ nhẹ), hi-hat móc kép, nhiều <b>ghost note</b> trên snare tạo độ “nhún”.'},
+ hiphop:{t:'Hip hop',bpm:90,n:16,sw:.62,p:{kick:'X.....x...x..x..',sn:'....X.......X...',hh:'x.x.x.x.x.x.x.x.'},
+  note:'Hip hop kiểu boom bap: kick dày và lệch nhịp, snare nặng ở 2 và 4, swing rõ, cảm giác hơi “lê”.'},
+ trap:{t:'Rap/Trap',bpm:140,n:16,sw:0,s808:1,p:{kick:'X......x..x.....',sn:'........X.......',hh:'x.x.x.x.x.x.rrrr'},
+  note:'Trap: tempo nhanh nhưng nghe <b>nửa nhịp</b> (snare chỉ ở phách 3), hi-hat cuộn nhanh, kick đi kèm bass <b>808</b> trầm dài (ở đây dùng 808 tổng hợp).'},
+ jazz:{t:'Jazz',bpm:140,n:12,sw:0,p:{ride:'X..X.xX..X.x',foot:'...x.....x..',kick:'g..g..g..g..',sn:'.....g.....g'},
+  note:'Jazz swing: tiếng chính là <b>ride</b> theo kiểu “ding, ding-da ding”, hi-hat đạp chân ở phách 2 và 4, kick và snare chỉ điểm rất nhẹ.'},
+ edm:{t:'EDM',bpm:126,n:16,sw:0,crash:1,kick808:1,p:{kick:'X...X...X...X...',sn:'....X.......X...',hh:'..o...o...o...o.'},
+  note:'EDM / house: <b>four on the floor</b>, kick đều cả 4 phách, snare hoặc clap ở 2 và 4, hi-hat mở ở nốt lẻ giữa các phách.'}};
+const GVK={kick:'kick_open',sn:'sn_hit',xs:'sn_xstick',hh:'hh_closed',hs:'hh_semi',ride:'ride_bow',foot:'hh_foot'};
+const GVV={X:1,x:.7,g:.28,o:.75,r:.5};
+let GSEL=null,GVON=false,GVTM=null,GSTEP=0,GNEXT=0,GBAR=0;
+function s808(t,g=1,f=48,d=.7){const c=dac(),o=c.createOscillator(),gn=c.createGain();o.type='sine';o.frequency.setValueAtTime(f*2.2,t);o.frequency.exponentialRampToValueAtTime(f,t+.05);
+  gn.gain.setValueAtTime(.0001,t);gn.gain.exponentialRampToValueAtTime(.9*g,t+.005);gn.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(gn).connect(DOUT);o.start(t);o.stop(t+d+.05);}
+function gvStep(i,t,dur){const G=GV[GSEL];
+  Object.entries(G.p).forEach(([k,pat])=>{const ch=pat[i];if(!ch||ch==='.')return;let key=GVK[k],v=GVV[ch]||.7;
+    if(k==='sn'&&ch==='g')key='sn_ghost';
+    if(k==='hh'&&ch==='o'){H('hh_open',t,v,'kit',{dur:dur*1.6});return;}
+    if(ch==='r'){H(key,t,v);H(key,t+dur/2,v*.8);return;}
+    H(key,t,v*(k==='hh'||k==='hs'?.75:1));
+    if(k==='kick'&&(G.s808||G.kick808))s808(t,v,G.s808?44:52,G.s808?1.1:.35);});
+  if(i===0&&G.crash&&GBAR%4===0)H('crash',t,.8);}
+function gvTick(){const c=dac(),G=GV[GSEL];if(!G)return;
+  while(GNEXT<c.currentTime+.12){const beat=60/+$('#gvBpm').value,stepLen=beat/(G.n/4);
+    const off=(G.sw&&GSTEP%2)?stepLen*(G.sw-.5)*2:0;gvStep(GSTEP,GNEXT+off,stepLen);
+    GNEXT+=stepLen;GSTEP=(GSTEP+1)%G.n;if(!GSTEP)GBAR++;}}
+function gvStop(){GVON=false;clearInterval(GVTM);$('#gvPlay').textContent='▶ Phát';}
+async function gvStart(){if(!GSEL)return;await ensureS();const c=dac();GVON=true;GSTEP=0;GBAR=0;GNEXT=c.currentTime+.06;clearInterval(GVTM);GVTM=setInterval(gvTick,25);gvTick();$('#gvPlay').textContent='■ Dừng';}
+$('#gvChips').innerHTML=Object.entries(GV).map(([k,g])=>`<button class="chip gv" data-g="${k}">${g.t}</button>`).join('');
+$$('.chip.gv').forEach(b=>b.onclick=()=>{GSEL=b.dataset.g;const G=GV[GSEL];$$('.chip.gv').forEach(x=>x.classList.toggle('on',x===b));
+  $('#gvBpm').value=G.bpm;$('#gvBpmV').textContent=G.bpm;$('#gvNote').innerHTML=G.note+` <span style="opacity:.7">(${G.bpm} BPM${G.n===12?', chia ba':''}${G.sw?', có swing':''})</span>`;$('#gvPlay').disabled=false;
+  if(GVON){GSTEP=0;GBAR=0;GNEXT=dac().currentTime+.06;}else gvStart();});
+$('#gvPlay').onclick=()=>GVON?gvStop():gvStart();
+$('#gvBpm').oninput=e=>$('#gvBpmV').textContent=e.target.value;
+
+/* ---------- chế độ ảnh thật: chỉ bật khi có file drum-photo.jpg cạnh trang ---------- */
+const PHOTO='drum-photo.jpg';
+const PHS={crash:[['c',280,88,116],['c',1008,272,150]],hihat:[['c',226,300,96]],tom1:[['c',465,180,64]],tom2:[['c',617,190,77]],snare:[['c',433,345,93]],
+ kick:[['e',576,305,52,72]],floor:[['c',725,385,103]],ride:[['c',815,105,146]]};
+function photoMode(){const svg=$('#dkSvg'),NS='http://www.w3.org/2000/svg',defs=svg.querySelector('defs');
+  const base=document.createElementNS(NS,'image');base.setAttribute('href',PHOTO);base.setAttribute('width',1200);base.setAttribute('height',630);base.setAttribute('preserveAspectRatio','none');base.setAttribute('class','phBase');
+  svg.insertBefore(base,svg.querySelector('.hw'));let n=0;
+  Object.entries(PHS).forEach(([id,shapes])=>{const gs=$$(`#dkSvg .part[data-id="${id}"]:not(.mic)`);
+    shapes.forEach((sh,i)=>{const g=gs[i];if(!g)return;const cp=document.createElementNS(NS,'clipPath');cp.id='phc'+(n++);
+      const mk=()=>{const e=document.createElementNS(NS,sh[0]==='c'?'circle':'ellipse');e.setAttribute('cx',sh[1]);e.setAttribute('cy',sh[2]);if(sh[0]==='c')e.setAttribute('r',sh[3]);else{e.setAttribute('rx',sh[3]);e.setAttribute('ry',sh[4]);}return e;};
+      cp.appendChild(mk());defs.appendChild(cp);
+      const ph=document.createElementNS(NS,'g');ph.setAttribute('class','ph');ph.style.transformOrigin=sh[1]+'px '+sh[2]+'px';
+      const im=document.createElementNS(NS,'image');im.setAttribute('href',PHOTO);im.setAttribute('width',1200);im.setAttribute('height',630);im.setAttribute('preserveAspectRatio','none');im.setAttribute('clip-path',`url(#${cp.id})`);
+      const hs=mk();hs.setAttribute('class','hs');ph.appendChild(im);ph.appendChild(hs);g.appendChild(ph);});});
+  {const r=document.createElementNS(NS,'rect');[['x',436],['y',538],['width',122],['height',42],['rx',14],['fill','#101114'],['class','phMask']].forEach(([k,v])=>r.setAttribute(k,v));r.style.filter='blur(5px)';svg.insertBefore(r,svg.querySelector('.hw'));}
+  $('#drums').classList.add('photo');
+  $('#dkPhotoNote').hidden=false;}
+{const im=new Image();im.onload=photoMode;im.src=PHOTO;}
+
+function loop(){if(!$('main').offsetParent&&getComputedStyle($('main')).display==='none'){requestAnimationFrame(loop);return;}try{if(TAB==='phase')drawPhase(performance.now());else if(TAB==='drums')PH.last=performance.now();else{PH.last=performance.now();drawSpace();drawTop();}}catch(err){console.error(err);}requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 }
 </script>
